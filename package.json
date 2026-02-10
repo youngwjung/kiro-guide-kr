@@ -1,0 +1,28 @@
+{
+  "name": "kiro-guide-kr",
+  "version": "1.0.0",
+  "description": "Kiro.dev 한글 문서 번역 프로젝트",
+  "main": "index.js",
+  "scripts": {
+    "fetch": "node scripts/fetch-pages.js",
+    "download-media": "node scripts/download-media.js",
+    "generate-mkdocs": "node scripts/generate-mkdocs-config.js",
+    "serve": "mkdocs serve",
+    "deploy": "mkdocs gh-deploy"
+  },
+  "keywords": [
+    "kiro",
+    "documentation",
+    "korean",
+    "translation"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "axios": "^1.6.5",
+    "cheerio": "^1.0.0-rc.12",
+    "puppeteer": "^24.37.2",
+    "turndown": "^7.1.2",
+    "turndown-plugin-gfm": "^1.0.2"
+  }
+}

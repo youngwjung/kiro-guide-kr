@@ -1,0 +1,77 @@
+# Kiro 한글 가이드 - MkDocs 설정
+# 자동 생성됨 - scripts/generate-mkdocs-config.js
+
+site_name: Kiro 한글 가이드
+site_description: Kiro.dev 공식 문서 한글 번역
+site_url: https://youngwjung.github.io/kiro-guide-kr/
+repo_url: https://github.com/youngwjung/kiro-guide-kr
+repo_name: youngwjung/kiro-guide-kr
+
+theme:
+  name: material
+  language: kr
+  palette:
+    # 라이트 모드
+    - scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-7
+        name: 다크 모드로 전환
+    # 다크 모드
+    - scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-4
+        name: 라이트 모드로 전환
+  features:
+    - navigation.instant
+    - navigation.tracking
+    - navigation.tabs
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.code.annotate
+
+plugins:
+  - search
+
+markdown_extensions:
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.superfences
+  - pymdownx.inlinehilite
+  - pymdownx.keys
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - meta
+  - toc:
+      permalink: true
+
+nav:
+  - 시작하기:
+    - 인증: getting-started/authentication.md
+    - 첫 프로젝트: getting-started/first-project.md
+    - 설치: getting-started/installation.md
+  - 에디터:
+    - Codebase Indexing: editor/codebase-indexing.md
+    - Extension Registry: editor/extension-registry.md
+    - 인터페이스: editor/interface.md
+    - 키보드 단축키: editor/keyboard-shortcuts.md
+    - Kiroignore: editor/kiroignore.md
+    - Multi Root Workspaces: editor/multi-root-workspaces.md
+    - 소스 컨트롤: editor/source-control.md
+  - 사양(Specs):
+    - 모범 사례: specs/best-practices.md
+    - 개념: specs/concepts.md
+    - Correctness: specs/correctness.md

@@ -1,0 +1,126 @@
+{
+  "baseUrl": "https://kiro.dev",
+  "totalPages": 91,
+  "lastUpdated": "2026-02-10T06:46:52.087Z",
+  "categories": {
+    "billing": [
+      "/docs/billing/",
+      "/docs/billing/cancelling/",
+      "/docs/billing/contact-support/",
+      "/docs/billing/deleting-account/",
+      "/docs/billing/downgrading/",
+      "/docs/billing/managing-taxes/",
+      "/docs/billing/managing/",
+      "/docs/billing/overages/",
+      "/docs/billing/proactive-usage-notifications/",
+      "/docs/billing/related-questions/",
+      "/docs/billing/upgrading/"
+    ],
+    "chat": [
+      "/docs/chat/",
+      "/docs/chat/autopilot/",
+      "/docs/chat/checkpoints/",
+      "/docs/chat/dev-servers/",
+      "/docs/chat/diagnostics/",
+      "/docs/chat/model-selection/",
+      "/docs/chat/notifications/",
+      "/docs/chat/slash-commands/",
+      "/docs/chat/subagents/",
+      "/docs/chat/summarization/",
+      "/docs/chat/terminal/",
+      "/docs/chat/vibe/",
+      "/docs/chat/webtools/"
+    ],
+    "editor": [
+      "/docs/editor/codebase-indexing/",
+      "/docs/editor/extension-registry/",
+      "/docs/editor/interface/",
+      "/docs/editor/keyboard-shortcuts/",
+      "/docs/editor/kiroignore/",
+      "/docs/editor/multi-root-workspaces/",
+      "/docs/editor/source-control/"
+    ],
+    "enterprise": [
+      "/docs/enterprise/billing/",
+      "/docs/enterprise/concepts/",
+      "/docs/enterprise/getting-started/",
+      "/docs/enterprise/iam/",
+      "/docs/enterprise/monitor-and-track/",
+      "/docs/enterprise/monitor-and-track/dashboard/",
+      "/docs/enterprise/monitor-and-track/prompt-logging/",
+      "/docs/enterprise/monitor-and-track/user-activity/",
+      "/docs/enterprise/settings/",
+      "/docs/enterprise/subscribe/",
+      "/docs/enterprise/subscription-management/",
+      "/docs/enterprise/supported-regions/"
+    ],
+    "getting-started": [
+      "/docs/getting-started/authentication/",
+      "/docs/getting-started/first-project/",
+      "/docs/getting-started/installation/"
+    ],
+    "guides": [
+      "/docs/guides/",
+      "/docs/guides/languages-and-frameworks/",
+      "/docs/guides/languages-and-frameworks/java-guide/",
+      "/docs/guides/languages-and-frameworks/python-guide/",
+      "/docs/guides/languages-and-frameworks/typescript-javascript-guide/",
+      "/docs/guides/learn-by-playing/",
+      "/docs/guides/learn-by-playing/00-setup/",
+      "/docs/guides/learn-by-playing/01-improve-the-homepage/",
+      "/docs/guides/learn-by-playing/02-physics-bug/",
+      "/docs/guides/learn-by-playing/03-interactions-bug/",
+      "/docs/guides/learn-by-playing/04-dry-code-refactor/",
+      "/docs/guides/learn-by-playing/05-using-specs-for-complex-work/",
+      "/docs/guides/learn-by-playing/06-managing-assets-with-agent-hooks/",
+      "/docs/guides/learn-by-playing/07-extending-kiro-with-mcp/",
+      "/docs/guides/learn-by-playing/99-conclusion/",
+      "/docs/guides/migrating-from-vscode/"
+    ],
+    "hooks": [
+      "/docs/hooks/",
+      "/docs/hooks/actions/",
+      "/docs/hooks/best-practices/",
+      "/docs/hooks/examples/",
+      "/docs/hooks/management/",
+      "/docs/hooks/troubleshooting/",
+      "/docs/hooks/types/"
+    ],
+    "mcp": [
+      "/docs/mcp/",
+      "/docs/mcp/configuration/",
+      "/docs/mcp/security/",
+      "/docs/mcp/servers/",
+      "/docs/mcp/usage/"
+    ],
+    "powers": [
+      "/docs/powers/",
+      "/docs/powers/create/",
+      "/docs/powers/installation/"
+    ],
+    "privacy-and-security": [
+      "/docs/privacy-and-security/",
+      "/docs/privacy-and-security/code-references/",
+      "/docs/privacy-and-security/compliance-validation/",
+      "/docs/privacy-and-security/data-protection/",
+      "/docs/privacy-and-security/firewalls/",
+      "/docs/privacy-and-security/infrastructure-security/",
+      "/docs/privacy-and-security/vpc-endpoints/"
+    ],
+    "skills": [
+      "/docs/skills/"
+    ],
+    "specs": [
+      "/docs/specs/",
+      "/docs/specs/best-practices/",
+      "/docs/specs/concepts/",
+      "/docs/specs/correctness/"
+    ],
+    "steering": [
+      "/docs/steering/"
+    ],
+    "troubleshooting": [
+      "/docs/troubleshooting/"
+    ]
+  }
+}
