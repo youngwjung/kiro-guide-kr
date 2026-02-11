@@ -1,60 +1,8 @@
-IDECLIAutonomous
-
-[Get started](/docs/)
-
-[Editor](/docs/editor/interface/)
-
-[Interface](/docs/editor/interface/)
-
-[Keyboard shortcuts](/docs/editor/keyboard-shortcuts/)
-
-[Codebase indexing](/docs/editor/codebase-indexing/)
-
-[Source control](/docs/editor/source-control/)
-
-[Multi-root workspaces](/docs/editor/multi-root-workspaces/)
-
-[Kiroignore](/docs/editor/kiroignore/)
-
-[Extension registry](/docs/editor/extension-registry/)
-
-[Specs](/docs/specs/)
-
-[Chat](/docs/chat/)
-
-[Powers](/docs/powers/)
-
-[Hooks](/docs/hooks/)
-
-[Steering](/docs/steering/)[Agent Skills](/docs/skills/)
-
-[MCP](/docs/mcp/)
-
-[Guides](/docs/guides/)
-
-[Billing for individuals](/docs/billing/)
-
-[Enterprise billing](/docs/enterprise/getting-started/)
-
-[Troubleshooting](/docs/troubleshooting/)
-
-[Privacy and security](/docs/privacy-and-security/)
-
-1.  [Docs](/docs)
-
-3.  [IDE](/docs)
-
-5.  [Editor](/docs/editor/interface)
-
-7.  Keyboard shortcuts
-
-On this page
-
 # Keyboard Shortcuts
 
 Kiro IDE provides a wide range of keyboard shortcuts to help you work efficiently. This guide covers the most important shortcuts organized by category.
 
-## General[](#general)
+## General {#general}
 
 | Shortcut (Mac) | Shortcut (Windows/Linux) | Description |
 | --- | --- | --- |
@@ -68,7 +16,7 @@ Kiro IDE provides a wide range of keyboard shortcuts to help you work efficientl
 | `Cmd+Z` | `Ctrl+Z` | Undo |
 | `Cmd+Shift+Z` | `Ctrl+Shift+Z` | Redo |
 
-## Navigation[](#navigation)
+## Navigation {#navigation}
 
 | Shortcut (Mac) | Shortcut (Windows/Linux) | Description |
 | --- | --- | --- |
@@ -84,7 +32,7 @@ Kiro IDE provides a wide range of keyboard shortcuts to help you work efficientl
 | `Cmd+1/2/3` | `Ctrl+1/2/3` | Focus Editor Group |
 | `Ctrl+Shift+G` | `Ctrl+Shift+G` | Open Source Control |
 
-## Editing[](#editing)
+## Editing {#editing}
 
 | Shortcut (Mac) | Shortcut (Windows/Linux) | Description |
 | --- | --- | --- |
@@ -95,7 +43,7 @@ Kiro IDE provides a wide range of keyboard shortcuts to help you work efficientl
 | `Option+Up/Down` | `Alt+Up/Down` | Move Line Up/Down |
 | `Cmd+Shift+K` | `Ctrl+Shift+K` | Delete Line |
 
-## AI features[](#ai-features)
+## AI features {#ai-features}
 
 | Shortcut (Mac) | Shortcut (Windows/Linux) | Description |
 | --- | --- | --- |
@@ -103,7 +51,7 @@ Kiro IDE provides a wide range of keyboard shortcuts to help you work efficientl
 | `Cmd+I` | `Ctrl+I` | Inline Chat |
 | `F5` | `F5` | Start Debugging |
 
-## Custom shortcuts[](#custom-shortcuts)
+## Custom shortcuts {#custom-shortcuts}
 
 You can customize keyboard shortcuts in Kiro by using the following instructions:
 
@@ -114,19 +62,3 @@ You can customize keyboard shortcuts in Kiro by using the following instructions
 5.  Choose the pencil icon and enter your preferred shortcut.
 
 This allows you to create a personalized workflow that matches your preferences and habits from other editors.
-
-Page updated: November 16, 2025
-
-[Interface](/docs/editor/interface/)
-
-[Codebase indexing](/docs/editor/codebase-indexing/)
-
-On this page
-
--   [General](#general)
--   [Navigation](#navigation)
--   [Editing](#editing)
--   [AI features](#ai-features)
--   [Custom shortcuts](#custom-shortcuts)
-
-* * *

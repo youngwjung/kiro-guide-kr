@@ -1,72 +1,10 @@
-IDECLIAutonomous
-
-[Get started](/docs/)
-
-[Editor](/docs/editor/interface/)
-
-[Specs](/docs/specs/)
-
-[Chat](/docs/chat/)
-
-[Model selection](/docs/chat/model-selection/)
-
-[Autopilot](/docs/chat/autopilot/)
-
-[Vibe vs. Spec](/docs/chat/vibe/)
-
-[Slash commands](/docs/chat/slash-commands/)
-
-[Terminal](/docs/chat/terminal/)
-
-[Dev servers](/docs/chat/dev-servers/)
-
-[Diagnostics tool](/docs/chat/diagnostics/)
-
-[Agent notifications](/docs/chat/notifications/)
-
-[Checkpoints](/docs/chat/checkpoints/)
-
-[Summarization](/docs/chat/summarization/)
-
-[Subagents](/docs/chat/subagents/)
-
-[Web tools](/docs/chat/webtools/)
-
-[Powers](/docs/powers/)
-
-[Hooks](/docs/hooks/)
-
-[Steering](/docs/steering/)[Agent Skills](/docs/skills/)
-
-[MCP](/docs/mcp/)
-
-[Guides](/docs/guides/)
-
-[Billing for individuals](/docs/billing/)
-
-[Enterprise billing](/docs/enterprise/getting-started/)
-
-[Troubleshooting](/docs/troubleshooting/)
-
-[Privacy and security](/docs/privacy-and-security/)
-
-1.  [Docs](/docs)
-
-3.  [IDE](/docs)
-
-5.  [Chat](/docs/chat)
-
-7.  Terminal
-
-On this page
-
 # Terminal integration
 
-## Overview[](#overview)
+## Overview {#overview}
 
 Transform your development workflow with Kiro's terminal integration. Instead of memorizing command syntax or switching between windows, describe what you want to accomplish and Kiro translates your requests into executable commands, maintains context across operations, and provides a secure approval system that keeps you in control while managing dependencies, navigating git workflows, or exploring your codebase.
 
-## Getting started[](#getting-started)
+## Getting started {#getting-started}
 
 Simply describe what you want to do in natural language. For example:
 
@@ -83,7 +21,7 @@ Kiro translates your request into the appropriate terminal command and asks for 
 
 Long-running commands like [Dev Servers](/docs/chat/dev-servers) are automatically managed by Kiro, running in dedicated terminals without blocking your workflow.
 
-## How it works[](#how-it-works)
+## How it works {#how-it-works}
 
 When Kiro suggests a command, you have four options:
 
@@ -94,11 +32,11 @@ When Kiro suggests a command, you have four options:
 
 Loading image...![Kiro Terminal Approval Workflow](../assets/images/a2a43985.gif)
 
-## Command approval and security[](#command-approval-and-security)
+## Command approval and security {#command-approval-and-security}
 
 For security, Kiro asks for approval before running any command. You can control this behavior through two complementary systems: trusted commands and command denylists.
 
-### Trust commands[](#trust-commands)
+### Trust commands {#trust-commands}
 
 You can streamline the approval process by configuring which commands to trust automatically. Trusted commands use **prefix matching** to automatically approve commands that start with specific patterns.
 
@@ -110,7 +48,7 @@ Kiro trusted commands uses string prefix matching to determine if a command shou
 
 ![Kiro Trusted Commands Setting](../assets/images/1b04d811.png)
 
-### Exact matching[](#exact-matching)
+### Exact matching {#exact-matching}
 
 Checks for the exact base string.
 
@@ -123,7 +61,7 @@ If you have trusted commands list as `["npm install", "git status"]`:
 | `npm install --save` | ❌ Requires approval (not exact match) |
 | `git status --short` | ❌ Requires approval (not exact match) |
 
-### Partial wildcard matching[](#partial-wildcard-matching)
+### Partial wildcard matching {#partial-wildcard-matching}
 
 Uses `*` to match variations of a specific command.
 
@@ -137,7 +75,7 @@ If you have trusted commands list as `["npm install *"]`:
 | `npm run build` | ❌ Requires approval (doesn't start with "npm install ") |
 | `npm test` | ❌ Requires approval (doesn't start with "npm install ") |
 
-### Full wildcard matching & complex commands[](#full-wildcard-matching--complex-commands)
+### Full wildcard matching & complex commands {#full-wildcard-matching--complex-commands}
 
 Uses `*` to trust any command string that starts with the specified prefix. The trust system only checks the beginning of the command string - if it matches, the entire command is trusted, including any chained commands, pipes, or redirects that follow.
 
@@ -153,7 +91,7 @@ If you have trusted commands list as `["npm *", "git *"]`:
 | `git add . && git commit -m "update"` | ✅ Trusted (starts with "git ") |
 | `docker build .` | ❌ Requires approval (no matching prefix) |
 
-### Universal trust[](#universal-trust)
+### Universal trust {#universal-trust}
 
 **Warning**
 
@@ -165,7 +103,7 @@ If you have trusted commands list as `["*"]`:
 | --- | --- |
 | Any command | ✅ Trusted - use with extreme caution |
 
-### Command denylist[](#command-denylist)
+### Command denylist {#command-denylist}
 
 The command denylist provides a security layer that prevents auto-approval of commands containing specific patterns, regardless of your trust settings. This system uses **substring matching** - if any denied string appears anywhere in the command, it will require manual approval.
 
@@ -196,7 +134,7 @@ json
 
 `{   "kiroAgent.commandDenylist": [    "rm -rf",    "sudo",    "chmod 777",    "eval",    "curl | sh",    "wget | sh",    "> /dev/",    "mkfs",    "dd if="  ] }`
 
-### How denylist and trust work together[](#how-denylist-and-trust-work-together)
+### How denylist and trust work together {#how-denylist-and-trust-work-together}
 
 The command approval system evaluates commands in this order:
 
@@ -223,7 +161,7 @@ json
 
 Use the denylist to block dangerous patterns globally, then use trusted commands to streamline your common workflows. This provides both security and convenience.
 
-## Using terminal context[](#using-terminal-context)
+## Using terminal context {#using-terminal-context}
 
 Reference recent output from your active terminal in your conversations with `#terminal`. **Important: `#terminal` always refers to the currently active/visible terminal window.** If you have multiple terminals open, make sure the terminal you want to reference is active before using `#terminal` in your chat.
 
@@ -239,30 +177,6 @@ Kiro maintains awareness of command history and outputs, enabling:
 -   **Pattern Recognition** - Identifying recurring issues across multiple commands
 -   **Environment Debugging** - Helping resolve system and dependency conflicts
 
-## Troubleshooting[](#troubleshooting)
+## Troubleshooting {#troubleshooting}
 
 For issues with terminal integration and manual setup instructions, see the [Shell Integration troubleshooting guide](/docs/troubleshooting/#shell-integration-issues).
-
-Page updated: December 18, 2025
-
-[Slash commands](/docs/chat/slash-commands/)
-
-[Dev servers](/docs/chat/dev-servers/)
-
-On this page
-
--   [Overview](#overview)
--   [Getting started](#getting-started)
--   [How it works](#how-it-works)
--   [Command approval and security](#command-approval-and-security)
--   [Trust commands](#trust-commands)
--   [Exact matching](#exact-matching)
--   [Partial wildcard matching](#partial-wildcard-matching)
--   [Full wildcard matching & complex commands](#full-wildcard-matching--complex-commands)
--   [Universal trust](#universal-trust)
--   [Command denylist](#command-denylist)
--   [How denylist and trust work together](#how-denylist-and-trust-work-together)
--   [Using terminal context](#using-terminal-context)
--   [Troubleshooting](#troubleshooting)
-
-* * *

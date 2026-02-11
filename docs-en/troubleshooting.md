@@ -1,46 +1,10 @@
-IDECLIAutonomous
-
-[Get started](/docs/)
-
-[Editor](/docs/editor/interface/)
-
-[Specs](/docs/specs/)
-
-[Chat](/docs/chat/)
-
-[Powers](/docs/powers/)
-
-[Hooks](/docs/hooks/)
-
-[Steering](/docs/steering/)[Agent Skills](/docs/skills/)
-
-[MCP](/docs/mcp/)
-
-[Guides](/docs/guides/)
-
-[Billing for individuals](/docs/billing/)
-
-[Enterprise billing](/docs/enterprise/getting-started/)
-
-[Troubleshooting](/docs/troubleshooting/)
-
-[Privacy and security](/docs/privacy-and-security/)
-
-1.  [Docs](/docs)
-
-3.  [IDE](/docs)
-
-5.  Troubleshooting
-
-On this page
-
 # Troubleshooting
 
 This guide helps you resolve common issues with Kiro, including shell integration and MCP server connection problems.
 
-## Kiro Installation Issues[](#kiro-installation-issues)
+## Kiro Installation Issues {#kiro-installation-issues}
 
-### macOS: Kiro is damaged and can’t be opened[](#macos-kiro-is-damaged-and-cant-be-opened)
+### macOS: Kiro is damaged and can’t be opened {#macos-kiro-is-damaged-and-cant-be-opened}
 
 On macOS, you may encounter this error when trying to open Kiro:
 
@@ -58,13 +22,13 @@ To resolve this error:
     `sudo xattr -d com.apple.quarantine /Applications/Kiro.app`
     
 
-## Authentication issues[](#authentication-issues)
+## Authentication issues {#authentication-issues}
 
-### Browser redirect failures during authentication[](#browser-redirect-failures-during-authentication)
+### Browser redirect failures during authentication {#browser-redirect-failures-during-authentication}
 
 If while authenticating with Kiro you are not redirected to the browser, try these platform-specific solutions:
 
-#### Windows[](#windows)
+#### Windows {#windows}
 
 Run Kiro with logging enabled to identify potential issues:
 
@@ -76,7 +40,7 @@ Run Kiro with logging enabled to identify potential issues:
 3.  Check the logs for any errors
 4.  If you see access denied errors, ensure your user has administrator permissions to run the app
 
-#### macOS[](#macos)
+#### macOS {#macos}
 
 Use the developer tools to diagnose the issue:
 
@@ -94,33 +58,33 @@ Use the developer tools to diagnose the issue:
         
     -   If `ioreg` is missing, it's typically located at `/usr/sbin/ioreg`
 
-### AWS IAM Identity Center issues[](#aws-iam-identity-center-issues)
+### AWS IAM Identity Center issues {#aws-iam-identity-center-issues}
 
-#### Q Developer Pro subscription required[](#q-developer-pro-subscription-required)
+#### Q Developer Pro subscription required {#q-developer-pro-subscription-required}
 
 If you see an error `There was an error signing you in` when attempting to authenticate with Identity Center, ensure you have a valid Q Developer Pro subscription. You need an active Pro subscription to use Identity Center authentication with Kiro. Here is a [guide on how to view your subscription status and upgrade to Pro](https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/q-admin-setup-subscribe-general.html).
 
-#### Regional limitations for Q Developer profiles[](#regional-limitations-for-q-developer-profiles)
+#### Regional limitations for Q Developer profiles {#regional-limitations-for-q-developer-profiles}
 
 If you're unable to sign in with Identity Center despite having valid credentials, this may be due to regional limitations. Kiro defaults to the US East (N. Virginia) region for Identity Center authentication. If you have a Q Developer profile in a different region, you won't be able to sign in with Identity Center.
 
 As an alternative, use a different login method such as Builder ID or social providers such as Google or GitHub. We're working on addressing this regional limitation in future releases.
 
-#### Session duration and timeouts[](#session-duration-and-timeouts)
+#### Session duration and timeouts {#session-duration-and-timeouts}
 
 Identity Center sessions have a default timeout of 8 hours, which means you'll need to re-authenticate periodically. To extend session duration, administrators can configure longer session timeouts. For detailed configuration instructions, see the [AWS documentation on configuring user session duration](https://docs.aws.amazon.com/singlesignon/latest/userguide/user-session-duration-how-to-configure.html).
 
-## Shell integration issues[](#shell-integration-issues)
+## Shell integration issues {#shell-integration-issues}
 
 Shell integration connects Kiro to your terminal, enabling automatic command execution and result processing. Without it, you'll need to manually copy-paste terminal outputs.
 
-### Quick fix: "shell integration unavailable"[](#quick-fix-shell-integration-unavailable)
+### Quick fix: "shell integration unavailable" {#quick-fix-shell-integration-unavailable}
 
 1.  **Update Kiro**: Command Palette (`Cmd + Shift + P` / `Ctrl + Shift + P`) → `Kiro: Check for Updates`
 2.  **Enable Integration**: Command Palette (`Cmd + Shift + P` / `Ctrl + Shift + P`) → `Kiro: Enable Shell Integration`
 3.  **Restart**: Quit and reopen Kiro
 
-### Manual installation[](#manual-installation)
+### Manual installation {#manual-installation}
 
 If automatic setup fails, add to your shell config:
 
@@ -148,11 +112,11 @@ powershell
 
 `if ($env:TERM_PROGRAM -eq "kiro") { . "$(kiro --locate-shell-integration-path pwsh)" }`
 
-### Kiro Stuck in 'Working...' Status on Terminal Commands or Kiro Does Not See Terminal Output[](#kiro-stuck-in-working-status-on-terminal-commands-or-kiro-does-not-see-terminal-output)
+### Kiro Stuck in 'Working...' Status on Terminal Commands or Kiro Does Not See Terminal Output {#kiro-stuck-in-working-status-on-terminal-commands-or-kiro-does-not-see-terminal-output}
 
 If Kiro is unable to read terminal output, gets stuck in `Working...` status, or you see strange characters and formatting issues, this is typically caused by shell customizations that interfere with terminal integration. Common culprits include customizations like bash-it on bash or Oh My Posh on zsh, and themes such as Powerlevel10k/9k.
 
-#### Powerlevel10k theme users[](#powerlevel10k-theme-users)
+#### Powerlevel10k theme users {#powerlevel10k-theme-users}
 
 If you're using Powerlevel10k theme, add this line to your `.p10k.zsh` file:
 
@@ -168,7 +132,7 @@ bash
 
 `if [[ "$TERM_PROGRAM" == "kiro" ]]; then   # Leave empty else   # Your themes or customizations  ZSH_THEME="powerlevel10k/powerlevel10k" fi`
 
-#### Fish shell users[](#fish-shell-users)
+#### Fish shell users {#fish-shell-users}
 
 If you're using Fish shell and experiencing terminal output issues, you may need to manually add Kiro to the existing shell integration script. The Fish shell integration file is located at:
 
@@ -186,9 +150,9 @@ bash
 
 `status is-interactive and string match --quiet "$TERM_PROGRAM" "vscode" "kiro" and ! set --query VSCODE_SHELL_INTEGRATION or exit`
 
-## Windows issues[](#windows-issues)
+## Windows issues {#windows-issues}
 
-### Updates disabled due to administrator installation[](#updates-disabled-due-to-administrator-installation)
+### Updates disabled due to administrator installation {#updates-disabled-due-to-administrator-installation}
 
 On Windows if you experience this error:
 
@@ -205,7 +169,7 @@ To remove run as administrator, you can:
 
 After completing these steps, Kiro should be able to update normally.
 
-### Unable to run scripts[](#unable-to-run-scripts)
+### Unable to run scripts {#unable-to-run-scripts}
 
 In PowerShell 7+ set execution policy:
 
@@ -221,7 +185,7 @@ powershell
 
 `Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser`
 
-### Onedrive path issue[](#onedrive-path-issue)
+### Onedrive path issue {#onedrive-path-issue}
 
 If you use OneDrive on Windows, your desktop path might cause issues:
 
@@ -232,9 +196,9 @@ If you use OneDrive on Windows, your desktop path might cause issues:
     
 3.  Restart your IDE
 
-## MCP server connection issues[](#mcp-server-connection-issues)
+## MCP server connection issues {#mcp-server-connection-issues}
 
-### Common MCP connection problems[](#common-mcp-connection-problems)
+### Common MCP connection problems {#common-mcp-connection-problems}
 
 If you're having trouble connecting to MCP servers:
 
@@ -256,9 +220,9 @@ If you're having trouble connecting to MCP servers:
     -   Select "Kiro - MCP Logs" from the dropdown
     -   Look for specific error messages
 
-### Fixing specific MCP issues[](#fixing-specific-mcp-issues)
+### Fixing specific MCP issues {#fixing-specific-mcp-issues}
 
-#### AWS documentation server[](#aws-documentation-server)
+#### AWS documentation server {#aws-documentation-server}
 
 1.  **Connection failures**:
     
@@ -272,7 +236,7 @@ If you're having trouble connecting to MCP servers:
     -   Verify the URL format for documentation pages
     -   Try with a simpler search query
 
-#### GitHub MCP server[](#github-mcp-server)
+#### GitHub MCP server {#github-mcp-server}
 
 1.  **Authentication errors**:
     
@@ -285,7 +249,7 @@ If you're having trouble connecting to MCP servers:
     -   Check the rate limit status in the MCP logs
     -   Consider using a token with higher rate limits
 
-## Getting help[](#getting-help)
+## Getting help {#getting-help}
 
 If you've tried the troubleshooting steps above and still need assistance:
 
@@ -296,40 +260,3 @@ If you've tried the troubleshooting steps above and still need assistance:
     -   Kiro version
     -   Steps you've already tried
     -   Error messages (if any)
-
-Page updated: November 16, 2025
-
-[Concepts](/docs/enterprise/concepts/)
-
-[Privacy and security](/docs/privacy-and-security/)
-
-On this page
-
--   [Kiro Installation Issues](#kiro-installation-issues)
--   [macOS: Kiro is damaged and can’t be opened](#macos-kiro-is-damaged-and-cant-be-opened)
--   [Authentication issues](#authentication-issues)
--   [Browser redirect failures during authentication](#browser-redirect-failures-during-authentication)
--   [Windows](#windows)
--   [macOS](#macos)
--   [AWS IAM Identity Center issues](#aws-iam-identity-center-issues)
--   [Q Developer Pro subscription required](#q-developer-pro-subscription-required)
--   [Regional limitations for Q Developer profiles](#regional-limitations-for-q-developer-profiles)
--   [Session duration and timeouts](#session-duration-and-timeouts)
--   [Shell integration issues](#shell-integration-issues)
--   [Quick fix: "shell integration unavailable"](#quick-fix-shell-integration-unavailable)
--   [Manual installation](#manual-installation)
--   [Kiro Stuck in 'Working...' Status on Terminal Commands or Kiro Does Not See Terminal Output](#kiro-stuck-in-working-status-on-terminal-commands-or-kiro-does-not-see-terminal-output)
--   [Powerlevel10k theme users](#powerlevel10k-theme-users)
--   [Fish shell users](#fish-shell-users)
--   [Windows issues](#windows-issues)
--   [Updates disabled due to administrator installation](#updates-disabled-due-to-administrator-installation)
--   [Unable to run scripts](#unable-to-run-scripts)
--   [Onedrive path issue](#onedrive-path-issue)
--   [MCP server connection issues](#mcp-server-connection-issues)
--   [Common MCP connection problems](#common-mcp-connection-problems)
--   [Fixing specific MCP issues](#fixing-specific-mcp-issues)
--   [AWS documentation server](#aws-documentation-server)
--   [GitHub MCP server](#github-mcp-server)
--   [Getting help](#getting-help)
-
-* * *

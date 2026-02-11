@@ -1,62 +1,10 @@
-IDECLIAutonomous
-
-[시작하기](/docs/)
-
-[에디터](/docs/editor/interface/)
-
-[인터페이스](/docs/editor/interface/)
-
-[키보드 단축키](/docs/editor/keyboard-shortcuts/)
-
-[코드베이스 인덱싱](/docs/editor/codebase-indexing/)
-
-[소스 컨트롤](/docs/editor/source-control/)
-
-[멀티 루트 워크스페이스](/docs/editor/multi-root-workspaces/)
-
-[Kiroignore](/docs/editor/kiroignore/)
-
-[확장 레지스트리](/docs/editor/extension-registry/)
-
-[사양(Specs)](/docs/specs/)
-
-[채팅](/docs/chat/)
-
-[파워(Powers)](/docs/powers/)
-
-[훅(Hooks)](/docs/hooks/)
-
-[스티어링(Steering)](/docs/steering/)[에이전트 스킬](/docs/skills/)
-
-[MCP](/docs/mcp/)
-
-[가이드](/docs/guides/)
-
-[개인 결제](/docs/billing/)
-
-[엔터프라이즈 결제](/docs/enterprise/getting-started/)
-
-[문제 해결](/docs/troubleshooting/)
-
-[프라이버시 및 보안](/docs/privacy-and-security/)
-
-1.  [문서](/docs)
-
-3.  [IDE](/docs)
-
-5.  [에디터](/docs/editor/interface)
-
-7.  코드베이스 인덱싱
-
-이 페이지에서
-
 # 코드베이스 인덱싱
 
 Kiro는 코드베이스와 문서를 자동으로 인덱싱하여 지능형 코드 제안, 탐색 및 컨텍스트 인식 지원을 제공합니다. 이 가이드에서는 인덱싱 작동 방식과 관리 방법을 설명합니다.
 
-## 인덱싱이 발생하는 경우[](#when-indexing-occurs)
+## 인덱싱이 발생하는 경우 {#when-indexing-occurs}
 
-### 자동 인덱싱[](#automatic-indexing)
+### 자동 인덱싱 {#automatic-indexing}
 
 Kiro는 다음 시나리오에서 자동으로 인덱싱을 수행합니다:
 
@@ -64,17 +12,17 @@ Kiro는 다음 시나리오에서 자동으로 인덱싱을 수행합니다:
 2.  **파일 변경**: 새 파일이 생성되거나 프로젝트에 추가되면 자동으로 인덱싱됩니다
 3.  **외부 변경**: Kiro 외부에서 파일이 수정되면(예: git 작업을 통해) 다시 인덱싱됩니다
 
-### 수동 인덱싱[](#manual-indexing)
+### 수동 인덱싱 {#manual-indexing}
 
 필요할 때 명령 팔레트(macOS에서는 `Cmd+Shift+P`, Windows/Linux에서는 `Ctrl+Shift+P`)를 사용하여 수동으로 인덱싱을 트리거할 수 있습니다.
 
-## 사용 가능한 인덱싱 명령[](#available-indexing-commands)
+## 사용 가능한 인덱싱 명령 {#available-indexing-commands}
 
 Kiro는 명령 팔레트를 통해 인덱싱을 관리하는 여러 명령을 제공합니다:
 
 ![Kiro indexing commands in Command Palette](../assets/images/bcca1929.png)
 
-### 코드베이스 인덱싱[](#codebase-indexing)
+### 코드베이스 인덱싱 {#codebase-indexing}
 
 -   **`Kiro: Codebase Force Re-Index`**: 전체 코드베이스를 강제로 완전히 다시 인덱싱합니다. 다음과 같은 경우에 사용합니다:
 
@@ -86,12 +34,12 @@ Kiro는 명령 팔레트를 통해 인덱싱을 관리하는 여러 명령을 �
     -   인덱스가 심각하게 손상된 것으로 보이는 경우
     -   코드 탐색 또는 제안과 관련하여 지속적인 문제가 발생하는 경우
 
-### 문서 인덱싱[](#documentation-indexing)
+### 문서 인덱싱 {#documentation-indexing}
 
 -   **`Kiro: Docs Index`**: 프로젝트의 문서 파일 인덱싱을 시작합니다
 -   **`Kiro: Docs Force Re-Index`**: 모든 문서 파일을 강제로 완전히 다시 인덱싱합니다
 
-## 인덱싱 진행 상황 모니터링[](#monitoring-indexing-progress)
+## 인덱싱 진행 상황 모니터링 {#monitoring-indexing-progress}
 
 Kiro Logs 패널을 통해 인덱싱 프로세스를 모니터링할 수 있습니다:
 
@@ -108,7 +56,7 @@ Kiro Logs 패널을 통해 인덱싱 프로세스를 모니터링할 수 있습�
 -   대형 코드베이스의 진행률 백분율
 -   인덱싱 작업의 완료 시간
 
-## 인덱싱된 콘텐츠[](#indexed-content)
+## 인덱싱된 콘텐츠 {#indexed-content}
 
 Kiro는 지능형 지원을 제공하기 위해 다양한 유형의 콘텐츠를 인덱싱합니다:
 
@@ -124,22 +72,3 @@ Kiro는 지능형 지원을 제공하기 위해 다양한 유형의 콘텐츠를
 -   컨텍스트 인식 제안
 -   문서 조회
 -   코드 리팩토링 지원
-
-페이지 업데이트: 2025년 11월 16일
-
-[키보드 단축키](/docs/editor/keyboard-shortcuts/)
-
-[소스 컨트롤](/docs/editor/source-control/)
-
-이 페이지에서
-
--   [인덱싱이 발생하는 경우](#when-indexing-occurs)
--   [자동 인덱싱](#automatic-indexing)
--   [수동 인덱싱](#manual-indexing)
--   [사용 가능한 인덱싱 명령](#available-indexing-commands)
--   [코드베이스 인덱싱](#codebase-indexing)
--   [문서 인덱싱](#documentation-indexing)
--   [인덱싱 진행 상황 모니터링](#monitoring-indexing-progress)
--   [인덱싱된 콘텐츠](#indexed-content)
-
-* * *

@@ -1,60 +1,8 @@
-IDECLIAutonomous
-
-[Get started](/docs/)
-
-[Editor](/docs/editor/interface/)
-
-[Interface](/docs/editor/interface/)
-
-[Keyboard shortcuts](/docs/editor/keyboard-shortcuts/)
-
-[Codebase indexing](/docs/editor/codebase-indexing/)
-
-[Source control](/docs/editor/source-control/)
-
-[Multi-root workspaces](/docs/editor/multi-root-workspaces/)
-
-[Kiroignore](/docs/editor/kiroignore/)
-
-[Extension registry](/docs/editor/extension-registry/)
-
-[Specs](/docs/specs/)
-
-[Chat](/docs/chat/)
-
-[Powers](/docs/powers/)
-
-[Hooks](/docs/hooks/)
-
-[Steering](/docs/steering/)[Agent Skills](/docs/skills/)
-
-[MCP](/docs/mcp/)
-
-[Guides](/docs/guides/)
-
-[Billing for individuals](/docs/billing/)
-
-[Enterprise billing](/docs/enterprise/getting-started/)
-
-[Troubleshooting](/docs/troubleshooting/)
-
-[Privacy and security](/docs/privacy-and-security/)
-
-1.  [Docs](/docs)
-
-3.  [IDE](/docs)
-
-5.  [Editor](/docs/editor/interface)
-
-7.  Interface
-
-On this page
-
 # Kiro Interface
 
 Kiro's interface is designed to provide a seamless coding experience with AI assistance integrated throughout.
 
-## Main interface components[](#main-interface-components)
+## Main interface components {#main-interface-components}
 
 Kiro's interface is divided into the following main components:
 
@@ -66,7 +14,7 @@ Kiro's interface is divided into the following main components:
 
 ![The Kiro interface labeled with numbers according to the above list of Kiro interface components.](../assets/images/aab7363f.png)
 
-### Editor[](#editor)
+### Editor {#editor}
 
 The central workspace where you write and edit code. Features include:
 
@@ -76,7 +24,7 @@ The central workspace where you write and edit code. Features include:
 -   Multiple tabs for working across files
 -   Split view support for side-by-side editing
 
-### Chat panel[](#chat-panel)
+### Chat panel {#chat-panel}
 
 You can use the chat panel to:
 
@@ -91,7 +39,7 @@ You can use the chat panel to:
 
 In the top menu bar, choose **View** > **Appearance** > **Move Primary Side Bar Right**.
 
-### Views[](#views)
+### Views {#views}
 
 The sidebar contains several specialized views:
 
@@ -112,7 +60,7 @@ The sidebar contains several specialized views:
     -   Agent Steering configuration
     -   MCP (Model Context Protocol) servers
 
-### Status bar[](#status-bar)
+### Status bar {#status-bar}
 
 Located at the bottom of the interface, the status bar provides:
 
@@ -121,7 +69,7 @@ Located at the bottom of the interface, the status bar provides:
 -   Error and warning counts
 -   Agent status indicators
 
-### Command palette[](#command-palette)
+### Command palette {#command-palette}
 
 Access Kiro's commands quickly by pressing `Cmd+Shift+P` (Mac) or `Ctrl+Shift+P` (Windows/Linux) to:
 
@@ -130,28 +78,10 @@ Access Kiro's commands quickly by pressing `Cmd+Shift+P` (Mac) or `Ctrl+Shift+P`
 -   Configure settings
 -   Run agent hooks
 
-## Navigation tips[](#navigation-tips)
+## Navigation tips {#navigation-tips}
 
 -   Use [keyboard shortcuts](#keyboard-shortcuts) for faster navigation
 -   Leverage the command palette for quick access to features
 -   Pin frequently used files for easy access
 -   Use split views for comparing or referencing code
 -   Configure workspace settings for personalized experience
-
-Page updated: November 16, 2025
-
-[Your first project](/docs/getting-started/first-project/)
-
-[Keyboard shortcuts](/docs/editor/keyboard-shortcuts/)
-
-On this page
-
--   [Main interface components](#main-interface-components)
--   [Editor](#editor)
--   [Chat panel](#chat-panel)
--   [Views](#views)
--   [Status bar](#status-bar)
--   [Command palette](#command-palette)
--   [Navigation tips](#navigation-tips)
-
-* * *

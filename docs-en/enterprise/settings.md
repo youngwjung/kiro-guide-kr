@@ -1,59 +1,3 @@
-IDECLIAutonomous
-
-[Get started](/docs/)
-
-[Editor](/docs/editor/interface/)
-
-[Specs](/docs/specs/)
-
-[Chat](/docs/chat/)
-
-[Powers](/docs/powers/)
-
-[Hooks](/docs/hooks/)
-
-[Steering](/docs/steering/)[Agent Skills](/docs/skills/)
-
-[MCP](/docs/mcp/)
-
-[Guides](/docs/guides/)
-
-[Billing for individuals](/docs/billing/)
-
-[Enterprise billing](/docs/enterprise/getting-started/)
-
-[Onboarding quickstart](/docs/enterprise/getting-started/)
-
-[Subscribe your team](/docs/enterprise/subscribe/)
-
-[Manage subscriptions](/docs/enterprise/subscription-management/)
-
-[Supported regions](/docs/enterprise/supported-regions/)
-
-[Monitor and track](/docs/enterprise/monitor-and-track/)
-
-[Settings](/docs/enterprise/settings/)
-
-[Billing](/docs/enterprise/billing/)
-
-[IAM](/docs/enterprise/iam/)
-
-[Concepts](/docs/enterprise/concepts/)
-
-[Troubleshooting](/docs/troubleshooting/)
-
-[Privacy and security](/docs/privacy-and-security/)
-
-1.  [Docs](/docs)
-
-3.  [IDE](/docs)
-
-5.  [Enterprise billing](/docs/enterprise/getting-started)
-
-7.  Settings
-
-On this page
-
 # Settings
 
 An administrator can control the following settings in a [Kiro profile](../concepts/#kiro-profile).
@@ -70,7 +14,7 @@ An administrator can control the following settings in a [Kiro profile](../conce
 | **Web Tools** | Enable **Web Tools** to allow Kiro subscribers to use the `web_search` and `web_fetch` tools for searching the web and fetching content from URLs. When disabled, these tools are hidden from users and a notification appears in `/tools`. |
 | **Overages** | Enable **Overages** to allow Kiro subscribers to continue working when they exceed their plan limits. For more information see [Enabling overages for Kiro users](../subscription-management#enabling-overages-for-kiro-users). |
 
-## Web tools[](#web-tools)
+## Web tools {#web-tools}
 
 The **Web Tools** setting controls whether users can use the `web_search` and `web_fetch` tools for searching the web and fetching content from URLs.
 
@@ -81,15 +25,3 @@ To disable both the web fetch and web search tools for all Kiro users in your ac
 3.  Under **Shared settings**, toggle **Web search and web fetch tools** to **Off**
 
 When web tools are disabled, users see a notification in `/tools` indicating that web access has been disabled by their administrator.
-
-Page updated: February 4, 2026
-
-[Log user prompts](/docs/enterprise/monitor-and-track/prompt-logging/)
-
-[Billing](/docs/enterprise/billing/)
-
-On this page
-
--   [Web tools](#web-tools)
-
-* * *

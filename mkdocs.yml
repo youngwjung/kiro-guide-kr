@@ -9,7 +9,7 @@ repo_name: youngwjung/kiro-guide-kr
 
 theme:
   name: material
-  language: kr
+  language: ko
   palette:
     # 라이트 모드
     - scheme: default
@@ -26,12 +26,11 @@ theme:
         icon: material/brightness-4
         name: 라이트 모드로 전환
   features:
+    - navigation.indexes
     - navigation.instant
     - navigation.tracking
-    - navigation.tabs
-    - navigation.sections
-    - navigation.expand
     - navigation.top
+    - toc.follow
     - search.suggest
     - search.highlight
     - content.code.copy
@@ -60,11 +59,12 @@ markdown_extensions:
 
 nav:
   - 시작하기:
+    - getting-started/index.md
     - 인증: getting-started/authentication.md
     - 첫 프로젝트: getting-started/first-project.md
     - 설치: getting-started/installation.md
   - 에디터:
-    - Codebase Indexing: editor/codebase-indexing.md
+    - 코드베이스 인덱싱: editor/codebase-indexing.md
     - Extension Registry: editor/extension-registry.md
     - 인터페이스: editor/interface.md
     - 키보드 단축키: editor/keyboard-shortcuts.md
@@ -72,6 +72,95 @@ nav:
     - Multi Root Workspaces: editor/multi-root-workspaces.md
     - 소스 컨트롤: editor/source-control.md
   - 사양(Specs):
+    - specs/index.md
     - 모범 사례: specs/best-practices.md
     - 개념: specs/concepts.md
     - Correctness: specs/correctness.md
+  - 채팅:
+    - chat/index.md
+    - 오토파일럿: chat/autopilot.md
+    - 체크포인트: chat/checkpoints.md
+    - Dev Servers: chat/dev-servers.md
+    - Diagnostics: chat/diagnostics.md
+    - 모델 선택: chat/model-selection.md
+    - Notifications: chat/notifications.md
+    - 슬래시 명령어: chat/slash-commands.md
+    - 서브에이전트: chat/subagents.md
+    - Summarization: chat/summarization.md
+    - Terminal: chat/terminal.md
+    - Vibe: chat/vibe.md
+    - Webtools: chat/webtools.md
+  - 파워(Powers):
+    - powers/index.md
+    - Create: powers/create.md
+    - 설치: powers/installation.md
+  - 훅(Hooks):
+    - hooks/index.md
+    - 액션: hooks/actions.md
+    - 모범 사례: hooks/best-practices.md
+    - 예시: hooks/examples.md
+    - Management: hooks/management.md
+    - 문제 해결: hooks/troubleshooting.md
+    - 타입: hooks/types.md
+  - MCP:
+    - mcp/index.md
+    - Configuration: mcp/configuration.md
+    - 보안: mcp/security.md
+    - 서버: mcp/servers.md
+    - 사용법: mcp/usage.md
+  - 가이드:
+    - guides/index.md
+    - VS Code에서 마이그레이션: guides/migrating-from-vscode.md
+    - 언어 및 프레임워크:
+      - guides/languages-and-frameworks/index.md
+      - Java: guides/languages-and-frameworks/java-guide.md
+      - Python: guides/languages-and-frameworks/python-guide.md
+      - TypeScript & JavaScript: guides/languages-and-frameworks/typescript-javascript-guide.md
+    - Learn by Playing:
+      - guides/learn-by-playing/index.md
+      - 환경 설정: guides/learn-by-playing/00-setup.md
+      - 홈페이지 개선: guides/learn-by-playing/01-improve-the-homepage.md
+      - 물리 버그 수정: guides/learn-by-playing/02-physics-bug.md
+      - 상호작용 버그 수정: guides/learn-by-playing/03-interactions-bug.md
+      - DRY 리팩토링: guides/learn-by-playing/04-dry-code-refactor.md
+      - 사양 사용하기: guides/learn-by-playing/05-using-specs-for-complex-work.md
+      - 훅으로 자산 관리: guides/learn-by-playing/06-managing-assets-with-agent-hooks.md
+      - MCP로 확장: guides/learn-by-playing/07-extending-kiro-with-mcp.md
+      - 결론: guides/learn-by-playing/99-conclusion.md
+  - 결제:
+    - billing/index.md
+    - Cancelling: billing/cancelling.md
+    - Contact Support: billing/contact-support.md
+    - Deleting Account: billing/deleting-account.md
+    - Downgrading: billing/downgrading.md
+    - Managing Taxes: billing/managing-taxes.md
+    - 관리: billing/managing.md
+    - Overages: billing/overages.md
+    - Proactive Usage Notifications: billing/proactive-usage-notifications.md
+    - Related Questions: billing/related-questions.md
+    - Upgrading: billing/upgrading.md
+  - 엔터프라이즈:
+    - Billing: enterprise/billing.md
+    - 개념: enterprise/concepts.md
+    - Getting Started: enterprise/getting-started.md
+    - IAM: enterprise/iam.md
+    - 설정: enterprise/settings.md
+    - Subscribe: enterprise/subscribe.md
+    - Subscription Management: enterprise/subscription-management.md
+    - Supported Regions: enterprise/supported-regions.md
+    - Monitor And Track:
+      - enterprise/monitor-and-track/index.md
+      - Dashboard: enterprise/monitor-and-track/dashboard.md
+      - Prompt Logging: enterprise/monitor-and-track/prompt-logging.md
+      - User Activity: enterprise/monitor-and-track/user-activity.md
+  - 프라이버시 및 보안:
+    - privacy-and-security/index.md
+    - Code References: privacy-and-security/code-references.md
+    - Compliance Validation: privacy-and-security/compliance-validation.md
+    - 데이터 보호: privacy-and-security/data-protection.md
+    - Firewalls: privacy-and-security/firewalls.md
+    - 인프라 보안: privacy-and-security/infrastructure-security.md
+    - Vpc Endpoints: privacy-and-security/vpc-endpoints.md
+  - Skills: skills.md
+  - Steering: steering.md
+  - 문제 해결: troubleshooting.md

@@ -1,46 +1,10 @@
-IDECLIAutonomous
-
-[Get started](/docs/)
-
-[Editor](/docs/editor/interface/)
-
-[Specs](/docs/specs/)
-
-[Chat](/docs/chat/)
-
-[Powers](/docs/powers/)
-
-[Hooks](/docs/hooks/)
-
-[Steering](/docs/steering/)[Agent Skills](/docs/skills/)
-
-[MCP](/docs/mcp/)
-
-[Guides](/docs/guides/)
-
-[Billing for individuals](/docs/billing/)
-
-[Enterprise billing](/docs/enterprise/getting-started/)
-
-[Troubleshooting](/docs/troubleshooting/)
-
-[Privacy and security](/docs/privacy-and-security/)
-
-1.  [Docs](/docs)
-
-3.  [IDE](/docs)
-
-5.  Steering
-
-On this page
-
 # Steering
 
-## What is steering?[](#what-is-steering)
+## What is steering? {#what-is-steering}
 
 Steering gives Kiro persistent knowledge about your workspace through markdown files. Instead of explaining your conventions in every chat, steering files ensure Kiro consistently follows your established patterns, libraries, and standards.
 
-## Key benefits[](#key-benefits)
+## Key benefits {#key-benefits}
 
 **Consistent Code Generation** - Every component, API endpoint, or test follows your team's established patterns and conventions.
 
@@ -50,25 +14,25 @@ Steering gives Kiro persistent knowledge about your workspace through markdown f
 
 **Scalable Project Knowledge** - Documentation that grows with your codebase, capturing decisions and patterns as your project evolves.
 
-## Steering file scope[](#steering-file-scope)
+## Steering file scope {#steering-file-scope}
 
 Steering files can be created with a workspace scope or a global scope.
 
-### Workspace steering[](#workspace-steering)
+### Workspace steering {#workspace-steering}
 
 Workspace steering files reside in your workspace root folder under `.kiro/steering/`, and apply only to that specific workspace. Workspace steering files can be used to inform Kiro of patterns, libraries, and standards that apply to an individual workspace.
 
-### Global steering[](#global-steering)
+### Global steering {#global-steering}
 
 Global steering files reside in your home directory under `~/.kiro/steering/`, and apply to all workspaces. Global steering files can be used to inform Kiro of conventions that apply to *all* your workspaces.
 
 In case of conflicting instructions between global and workspace steering, Kiro will prioritize the workspace steering instructions. This allows you to specify global directives that generally apply to all your workspaces, while preserving the ability to override those directives for specific workspaces.
 
-### Team steering[](#team-steering)
+### Team steering {#team-steering}
 
 The global steering feature can be used to define centralized steering files that apply to entire teams. Team steering files can be pushed to user's PCs via MDM solutions or Group Policies, or downloaded by users to their PCs from a central repository, and placed into the `~/.kiro/steering` folder.
 
-## Foundational steering files[](#foundational-steering-files)
+## Foundational steering files {#foundational-steering-files}
 
 Kiro provides foundational steering files to establish core project context. You can generate these files as follows:
 
@@ -84,7 +48,7 @@ Kiro provides foundational steering files to establish core project context. You
 
 These foundation files are included in every interaction by default, forming the baseline of Kiro's project understanding.
 
-## Creating custom steering files[](#creating-custom-steering-files)
+## Creating custom steering files {#creating-custom-steering-files}
 
 1.  Navigate to the **Steering** section in the Kiro panel
 2.  Click the **+** button
@@ -96,13 +60,13 @@ These foundation files are included in every interaction by default, forming the
 
 Once created, steering files become immediately available across all Kiro interactions.
 
-## Agents.md[](#agentsmd)
+## Agents.md {#agentsmd}
 
 Kiro supports providing steering directives via the [AGENTS.md](https://agents.md/) standard. AGENTS.md files are in markdown format, similar to Kiro steering files; however, AGENTS.md files do not support [inclusion modes](#inclusion-modes) and are always included.
 
 You can add AGENTS.md files to the global steering file location (`~/.kiro/steering/`), or to the root folder of your workspace, and they will get picked up by Kiro automatically.
 
-## Inclusion modes[](#inclusion-modes)
+## Inclusion modes {#inclusion-modes}
 
 Steering files can be configured to load at different times based on your needs. This flexibility helps optimize performance and ensures relevant context is available when needed.
 
@@ -112,7 +76,7 @@ Configure inclusion modes by adding front matter to the top of your steering fil
 
 The inclusion configuration must be the first content in the file, no blank lines or content before it.
 
-### Always included (default)[](#always-included-default)
+### Always included (default) {#always-included-default}
 
 yaml
 
@@ -122,7 +86,7 @@ These files are loaded into every Kiro interaction automatically. Use this mode 
 
 **Best for**: Workspace-wide standards, technology preferences, security policies, and coding conventions that apply universally.
 
-### Conditional inclusion[](#conditional-inclusion)
+### Conditional inclusion {#conditional-inclusion}
 
 yaml
 
@@ -148,7 +112,7 @@ yaml
 
 **Best for**: Domain-specific standards like component patterns, API design rules, testing approaches, or deployment procedures that only apply to certain file types.
 
-### Manual inclusion[](#manual-inclusion)
+### Manual inclusion {#manual-inclusion}
 
 yaml
 
@@ -160,7 +124,7 @@ Files are available on-demand by referencing them with `#steering-file-name` in 
 
 **Best for**: Specialized workflows, troubleshooting guides, migration procedures, or context-heavy documentation that's only needed occasionally.
 
-### Auto inclusion[](#auto-inclusion)
+### Auto inclusion {#auto-inclusion}
 
 yaml
 
@@ -175,7 +139,7 @@ Files are automatically included when your request matches the description. This
 
 **Best for**: Context-heavy guidance that should only load when relevant—like specialized domain knowledge, complex workflows, or detailed reference material that would overwhelm always-on steering.
 
-## File references[](#file-references)
+## File references {#file-references}
 
 Link to live workspace files to keep steering current:
 
@@ -189,7 +153,7 @@ Examples:
 -   Component patterns: `#[[file:components/ui/button.tsx]]`
 -   Config templates: `#[[file:.env.example]]`
 
-## Best practices[](#best-practices)
+## Best practices {#best-practices}
 
 **Keep Files Focused** One domain per file - API design, testing, or deployment procedures.
 
@@ -211,7 +175,7 @@ Examples:
 -   Test file references after restructuring
 -   Treat steering changes like code changes - require reviews
 
-## Common steering file strategies[](#common-steering-file-strategies)
+## Common steering file strategies {#common-steering-file-strategies}
 
 **API Standards** (`api-standards.md`) - Define REST conventions, error response formats, authentication flows, and versioning strategies. Include endpoint naming patterns, HTTP status code usage, and request/response examples.
 
@@ -223,36 +187,7 @@ Examples:
 
 **Deployment Process** (`deployment-workflow.md`) - Outline build procedures, environment configurations, deployment steps, and rollback strategies. Include CI/CD pipeline details and environment-specific requirements.
 
-## Related documentation[](#related-documentation)
+## Related documentation {#related-documentation}
 
 -   [Skills](/docs/skills) - On-demand modular instruction packages for specialized workflows
 -   [Hooks](/docs/hooks) - Automate agent actions based on events
-
-Page updated: February 4, 2026
-
-[Troubleshooting](/docs/hooks/troubleshooting/)
-
-[Agent Skills](/docs/skills/)
-
-On this page
-
--   [What is steering?](#what-is-steering)
--   [Key benefits](#key-benefits)
--   [Steering file scope](#steering-file-scope)
--   [Workspace steering](#workspace-steering)
--   [Global steering](#global-steering)
--   [Team steering](#team-steering)
--   [Foundational steering files](#foundational-steering-files)
--   [Creating custom steering files](#creating-custom-steering-files)
--   [Agents.md](#agentsmd)
--   [Inclusion modes](#inclusion-modes)
--   [Always included (default)](#always-included-default)
--   [Conditional inclusion](#conditional-inclusion)
--   [Manual inclusion](#manual-inclusion)
--   [Auto inclusion](#auto-inclusion)
--   [File references](#file-references)
--   [Best practices](#best-practices)
--   [Common steering file strategies](#common-steering-file-strategies)
--   [Related documentation](#related-documentation)
-
-* * *

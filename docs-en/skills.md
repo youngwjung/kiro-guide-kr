@@ -1,48 +1,12 @@
-IDECLIAutonomous
-
-[Get started](/docs/)
-
-[Editor](/docs/editor/interface/)
-
-[Specs](/docs/specs/)
-
-[Chat](/docs/chat/)
-
-[Powers](/docs/powers/)
-
-[Hooks](/docs/hooks/)
-
-[Steering](/docs/steering/)[Agent Skills](/docs/skills/)
-
-[MCP](/docs/mcp/)
-
-[Guides](/docs/guides/)
-
-[Billing for individuals](/docs/billing/)
-
-[Enterprise billing](/docs/enterprise/getting-started/)
-
-[Troubleshooting](/docs/troubleshooting/)
-
-[Privacy and security](/docs/privacy-and-security/)
-
-1.  [Docs](/docs)
-
-3.  [IDE](/docs)
-
-5.  Agent Skills
-
-On this page
-
 # Agent Skills
 
-## What are skills?[](#what-are-skills)
+## What are skills? {#what-are-skills}
 
 Skills are portable instruction packages that follow the open [Agent Skills](https://agentskills.io) standard. They bundle instructions, scripts, and templates into reusable packages that Kiro can activate when relevant to your task.
 
 Kiro supports the Agent Skills standard, so you can import skills from the community or other compatible AI tools, and share your own skills across the ecosystem.
 
-## How skills work[](#how-skills-work)
+## How skills work {#how-skills-work}
 
 AI agents are increasingly capable, but they often lack the specific context needed for real work. Without knowledge of your team's deployment process, your company's code review standards, or your project's data analysis pipeline, agents guess and iterate — just like you would when learning something new.
 
@@ -56,25 +20,25 @@ Skills solve this with progressive disclosure:
 
 This keeps context focused while giving Kiro access to extensive specialized knowledge on demand.
 
-## Using skills[](#using-skills)
+## Using skills {#using-skills}
 
 Kiro automatically activates skills when your request matches a skill's description. View and manage skills in the **Agent Steering & Skills** section in the Kiro panel.
 
-## Skill scope[](#skill-scope)
+## Skill scope {#skill-scope}
 
 Skills can be created with a workspace scope or a global scope.
 
-### Workspace skills[](#workspace-skills)
+### Workspace skills {#workspace-skills}
 
 Workspace skills reside in your project under `.kiro/skills/`, and apply only to that specific workspace. Use workspace skills for project-specific workflows like deployment procedures or team conventions.
 
-### Global skills[](#global-skills)
+### Global skills {#global-skills}
 
 Global skills reside in your home directory under `~/.kiro/skills/`, and are available across all workspaces. Use global skills for personal workflows you use regardless of project—like your code review process or documentation standards.
 
 In case of conflicting names between global and workspace skills, Kiro will prioritize the workspace skill. This allows you to define global skills that generally apply to all your workspaces, while preserving the ability to override them for specific projects.
 
-## Importing skills[](#importing-skills)
+## Importing skills {#importing-skills}
 
 1.  Open **Agent Steering & Skills** section in the Kiro panel
 2.  Click **+** and select **Import a skill**
@@ -84,19 +48,19 @@ In case of conflicting names between global and workspace skills, Kiro will prio
 
 Imported skills are copied to your skills directory and work immediately.
 
-## Creating a skill[](#creating-a-skill)
+## Creating a skill {#creating-a-skill}
 
 A skill is a folder containing a `SKILL.md` file:
 
 `my-skill/ ├── SKILL.md           # Required ├── scripts/           # Optional executable code ├── references/        # Optional documentation └── assets/            # Optional templates`
 
-### SKILL.md format[](#skillmd-format)
+### SKILL.md format {#skillmd-format}
 
 markdown
 
 `--- name: pr-review description: Review pull requests for code quality, security issues, and test coverage. Use when reviewing PRs or preparing code for review. --- ## Review process 1. Check for security vulnerabilities 2. Verify error handling 3. Confirm test coverage 4. Review naming and structure`
 
-### Frontmatter fields[](#frontmatter-fields)
+### Frontmatter fields {#frontmatter-fields}
 
 | Field | Required | Description |
 | --- | --- | --- |
@@ -108,7 +72,7 @@ markdown
 
 See the [full specification](https://agentskills.io/specification) for detailed field constraints.
 
-## How skills differ from steering and powers[](#how-skills-differ-from-steering-and-powers)
+## How skills differ from steering and powers {#how-skills-differ-from-steering-and-powers}
 
 **Skills** are portable packages following an open standard. They load on-demand and can include scripts. Use for reusable workflows you want to share or import from others.
 
@@ -120,7 +84,7 @@ See the [full specification](https://agentskills.io/specification) for detailed 
 
 For MCP integrations, [powers](/docs/powers) are usually a better fit—they bundle tools with built-in guidance and activate automatically based on what you're working on.
 
-## Best practices[](#best-practices)
+## Best practices {#best-practices}
 
 **Write precise descriptions** - Kiro uses the description to decide when to activate. Include specific keywords: "Review pull requests for security and test coverage" beats "helps with code review."
 
@@ -130,32 +94,8 @@ For MCP integrations, [powers](/docs/powers) are usually a better fit—they bun
 
 **Choose the right scope** - Global for personal workflows (your review checklist), workspace for team procedures (project deployment).
 
-## Related documentation[](#related-documentation)
+## Related documentation {#related-documentation}
 
 -   [Steering](/docs/steering) - Project-specific context and standards
 -   [Powers](/docs/powers) - MCP integrations with bundled knowledge
 -   [Agent Skills specification](https://agentskills.io/specification) - Full format details
-
-Page updated: February 4, 2026
-
-[Steering](/docs/steering/)
-
-[MCP](/docs/mcp/)
-
-On this page
-
--   [What are skills?](#what-are-skills)
--   [How skills work](#how-skills-work)
--   [Using skills](#using-skills)
--   [Skill scope](#skill-scope)
--   [Workspace skills](#workspace-skills)
--   [Global skills](#global-skills)
--   [Importing skills](#importing-skills)
--   [Creating a skill](#creating-a-skill)
--   [SKILL.md format](#skillmd-format)
--   [Frontmatter fields](#frontmatter-fields)
--   [How skills differ from steering and powers](#how-skills-differ-from-steering-and-powers)
--   [Best practices](#best-practices)
--   [Related documentation](#related-documentation)
-
-* * *

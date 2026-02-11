@@ -13,7 +13,17 @@
       "Bash(ls:*)",
       "Bash(npm run:*)",
       "Bash(git init:*)",
-      "Bash(git add:*)"
+      "Bash(git add:*)",
+      "Bash(git commit -m \"$\\(cat <<''EOF''\nInitial commit: Kiro 한글 문서 번역 프로젝트\n\n- 프로젝트 초기 설정 완료\n- 영문 원본 91개 페이지 수집 \\(docs-en/\\)\n- 미디어 파일 50개 다운로드 \\(assets/\\)\n- 한글 번역 14개 페이지 완료 \\(docs/\\)\n  - Getting Started \\(3개\\)\n  - Editor \\(7개\\)\n  - Specs \\(4개\\)\n- MkDocs 설정 생성 \\(mkdocs.yml\\)\n- 자동화 스크립트 작성\n\n진행률: 14/91 \\(15%\\)\n\nCo-Authored-By: Claude Sonnet 4.5 <noreply@anthropic.com>\nEOF\n\\)\")",
+      "Bash(node scripts/clean-navigation.js:*)",
+      "Bash(node scripts/fix-heading-anchors.js:*)",
+      "Bash(node scripts/move-index-files.js:*)",
+      "Bash(pip install:*)",
+      "Bash(node scripts/generate-mkdocs-config.js:*)",
+      "Bash(mkdocs build:*)",
+      "Bash(source:*)",
+      "Bash(timeout:*)",
+      "Bash(node scripts/download-images.js:*)"
     ]
   }
 }

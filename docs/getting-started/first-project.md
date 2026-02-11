@@ -1,52 +1,8 @@
-IDECLIAutonomous
-
-[시작하기](/docs/)
-
-[설치](/docs/getting-started/installation/)
-
-[인증](/docs/getting-started/authentication/)
-
-[첫 프로젝트](/docs/getting-started/first-project/)
-
-[에디터](/docs/editor/interface/)
-
-[사양(Specs)](/docs/specs/)
-
-[채팅](/docs/chat/)
-
-[파워(Powers)](/docs/powers/)
-
-[훅(Hooks)](/docs/hooks/)
-
-[스티어링(Steering)](/docs/steering/)[에이전트 스킬](/docs/skills/)
-
-[MCP](/docs/mcp/)
-
-[가이드](/docs/guides/)
-
-[개인 결제](/docs/billing/)
-
-[엔터프라이즈 결제](/docs/enterprise/getting-started/)
-
-[문제 해결](/docs/troubleshooting/)
-
-[프라이버시 및 보안](/docs/privacy-and-security/)
-
-1.  [문서](/docs)
-
-3.  [IDE](/docs)
-
-5.  [시작하기](/docs/getting-started)
-
-7.  첫 프로젝트
-
-이 페이지에서
-
 # 첫 프로젝트
 
 이 가이드는 실제 프로젝트를 통해 Kiro의 필수 기능을 안내합니다. 스티어링 파일, 사양(Spec), 훅(Hook) 및 MCP 서버를 사용하여 개발 워크플로우를 향상시키는 방법을 배웁니다.
 
-## 사전 요구사항[](#prerequisites)
+## 사전 요구사항 {#prerequisites}
 
 시작하기 전에 다음을 확인하세요:
 
@@ -54,7 +10,7 @@ IDECLIAutonomous
 -   작업할 프로젝트(기존 프로젝트 또는 새 프로젝트)가 있습니다
 -   프로젝트 구조 및 기술 스택에 대한 기본적인 이해가 있습니다
 
-## 프로젝트 열기[](#open-your-project)
+## 프로젝트 열기 {#open-your-project}
 
 1.  **Kiro를 실행**하고 프로젝트를 엽니다:
 
@@ -70,7 +26,7 @@ IDECLIAutonomous
     -   채팅 창이 기본적으로 열려 있어야 합니다
     -   AI와 상호 작용할 수 있는 Kiro의 대화형 인터페이스가 열립니다
 
-## 스티어링 파일 설정[](#set-up-steering-files)
+## 스티어링 파일 설정 {#set-up-steering-files}
 
 스티어링 파일은 프로젝트에 대한 컨텍스트를 제공하여 Kiro가 코드베이스, 규칙 및 요구 사항을 이해하는 데 도움을 줍니다.
 
@@ -82,7 +38,7 @@ IDECLIAutonomous
 
 스티어링 섹션에서 `+` 버튼을 클릭하여 코딩 표준, 워크플로우 및 팀 모범 사례와 같은 사항을 추가하여 사용자 지정 스티어링 파일을 만들 수도 있습니다. 스티어링에 대해 [여기](/docs/steering/)에서 자세히 알아보세요.
 
-## 사양(Spec)으로 기능 구축[](#build-features-with-specs)
+## 사양(Spec)으로 기능 구축 {#build-features-with-specs}
 
 사양(Spec)은 상위 수준의 기능 아이디어를 세 가지 단계를 통해 상세한 구현 계획으로 변환합니다:
 
@@ -90,7 +46,7 @@ IDECLIAutonomous
 2.  **설계(Design)** - 기술 아키텍처 및 구현 접근 방식
 3.  **작업(Tasks)** - 개별적이고 추적 가능한 구현 단계
 
-### 첫 번째 사양 만들기[](#create-your-first-spec)
+### 첫 번째 사양 만들기 {#create-your-first-spec}
 
 1.  **새 사양 시작**:
 
@@ -106,7 +62,7 @@ IDECLIAutonomous
     -   **설계 단계**: 기술 아키텍처 및 컴포넌트 설계가 문서화됩니다
     -   **구현 단계**: 실행을 위한 개별 작업이 생성됩니다
 
-### 사양 작업 실행[](#execute-spec-tasks)
+### 사양 작업 실행 {#execute-spec-tasks}
 
 사양이 완료되면:
 
@@ -116,7 +72,7 @@ IDECLIAutonomous
 
 ![hooks](../assets/images/fa3e3630.gif)
 
-## 훅(Hook)으로 워크플로우 자동화[](#automate-workflows-with-hooks)
+## 훅(Hook)으로 워크플로우 자동화 {#automate-workflows-with-hooks}
 
 에이전트 훅(Hook)은 다음과 같은 경우 미리 정의된 작업을 자동으로 실행하여 수동 작업을 제거합니다:
 
@@ -142,7 +98,7 @@ IDECLIAutonomous
 
 ![hooks](../assets/images/1f8da8a9.gif)
 
-## MCP로 기능 확장[](#extend-capabilities-with-mcp)
+## MCP로 기능 확장 {#extend-capabilities-with-mcp}
 
 모델 컨텍스트 프로토콜(MCP)을 통해 Kiro는 다음을 수행할 수 있습니다:
 
@@ -151,7 +107,7 @@ IDECLIAutonomous
 -   도메인별 도구 및 유틸리티 사용
 -   데이터베이스 및 클라우드 서비스에 연결
 
-### MCP 설정[](#set-up-mcp)
+### MCP 설정 {#set-up-mcp}
 
 1.  활동 표시줄에서 Kiro Ghost 아이콘을 클릭하여 Kiro 패널을 엽니다. 먼저 MCP를 활성화한 다음 패널에서 MCP 옆에 있는 편집 버튼(연필 아이콘)을 클릭합니다
 
@@ -164,7 +120,7 @@ IDECLIAutonomous
     `{   "mcpServers": {    "web-search": {      "command": "uvx",      "args": ["mcp-server-brave-search"],      "env": {        "BRAVE_API_KEY": "your-api-key-here"      },      "disabled": false,      "autoApprove": ["search"]    }  } }`
 
 
-### MCP 도구 사용[](#use-mcp-tools)
+### MCP 도구 사용 {#use-mcp-tools}
 
 구성이 완료되면 여러 가지 방법으로 MCP 도구를 사용할 수 있습니다:
 
@@ -178,32 +134,10 @@ IDECLIAutonomous
     -   MCP를 훅 및 사양과 결합합니다:
     -   예: `새 컴포넌트 파일을 만들 때 웹 검색 MCP를 사용하여 관련 문서를 찾는 훅을 만듭니다`
 
-## 다음 단계[](#next-steps)
+## 다음 단계 {#next-steps}
 
 이제 Kiro의 핵심 기능을 경험했습니다:
 
 -   **인터랙티브 튜토리얼 시도**: [실습 게임 개발 튜토리얼](/docs/guides/learn-by-playing)을 진행하세요
 -   **사양에 대해 자세히 알아보기**: [사양 문서](/docs/specs)에서 개념 및 작동 방식에 대해 자세히 알아보세요
 -   **커뮤니티에 참여**: [Discord 서버](https://discord.gg/kirodotdev)에서 다른 Kiro 사용자와 연결하고 경험을 공유하세요
-
-페이지 업데이트: 2025년 11월 16일
-
-[인증](/docs/getting-started/authentication/)
-
-[인터페이스](/docs/editor/interface/)
-
-이 페이지에서
-
--   [사전 요구사항](#prerequisites)
--   [프로젝트 열기](#open-your-project)
--   [스티어링 파일 설정](#set-up-steering-files)
--   [사양(Spec)으로 기능 구축](#build-features-with-specs)
--   [첫 번째 사양 만들기](#create-your-first-spec)
--   [사양 작업 실행](#execute-spec-tasks)
--   [훅(Hook)으로 워크플로우 자동화](#automate-workflows-with-hooks)
--   [MCP로 기능 확장](#extend-capabilities-with-mcp)
--   [MCP 설정](#set-up-mcp)
--   [MCP 도구 사용](#use-mcp-tools)
--   [다음 단계](#next-steps)
-
-* * *

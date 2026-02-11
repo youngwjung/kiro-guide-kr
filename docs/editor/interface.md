@@ -1,60 +1,8 @@
-IDECLIAutonomous
-
-[시작하기](/docs/)
-
-[에디터](/docs/editor/interface/)
-
-[인터페이스](/docs/editor/interface/)
-
-[키보드 단축키](/docs/editor/keyboard-shortcuts/)
-
-[코드베이스 인덱싱](/docs/editor/codebase-indexing/)
-
-[소스 컨트롤](/docs/editor/source-control/)
-
-[멀티 루트 워크스페이스](/docs/editor/multi-root-workspaces/)
-
-[Kiroignore](/docs/editor/kiroignore/)
-
-[확장 레지스트리](/docs/editor/extension-registry/)
-
-[사양(Specs)](/docs/specs/)
-
-[채팅](/docs/chat/)
-
-[파워(Powers)](/docs/powers/)
-
-[훅(Hooks)](/docs/hooks/)
-
-[스티어링(Steering)](/docs/steering/)[에이전트 스킬](/docs/skills/)
-
-[MCP](/docs/mcp/)
-
-[가이드](/docs/guides/)
-
-[개인 결제](/docs/billing/)
-
-[엔터프라이즈 결제](/docs/enterprise/getting-started/)
-
-[문제 해결](/docs/troubleshooting/)
-
-[프라이버시 및 보안](/docs/privacy-and-security/)
-
-1.  [문서](/docs)
-
-3.  [IDE](/docs)
-
-5.  [에디터](/docs/editor/interface)
-
-7.  인터페이스
-
-이 페이지에서
-
 # Kiro 인터페이스
 
 Kiro의 인터페이스는 전체에 통합된 AI 지원과 함께 원활한 코딩 경험을 제공하도록 설계되었습니다.
 
-## 주요 인터페이스 구성 요소[](#main-interface-components)
+## 주요 인터페이스 구성 요소 {#main-interface-components}
 
 Kiro의 인터페이스는 다음과 같은 주요 구성 요소로 나뉩니다:
 
@@ -66,7 +14,7 @@ Kiro의 인터페이스는 다음과 같은 주요 구성 요소로 나뉩니다
 
 ![The Kiro interface labeled with numbers according to the above list of Kiro interface components.](../assets/images/aab7363f.png)
 
-### 에디터[](#editor)
+### 에디터 {#editor}
 
 코드를 작성하고 편집하는 중앙 작업 공간입니다. 기능은 다음과 같습니다:
 
@@ -76,7 +24,7 @@ Kiro의 인터페이스는 다음과 같은 주요 구성 요소로 나뉩니다
 -   파일 간 작업을 위한 여러 탭
 -   나란히 편집을 위한 분할 뷰 지원
 
-### 채팅 패널[](#chat-panel)
+### 채팅 패널 {#chat-panel}
 
 채팅 패널을 사용하여 다음을 수행할 수 있습니다:
 
@@ -91,7 +39,7 @@ Kiro의 인터페이스는 다음과 같은 주요 구성 요소로 나뉩니다
 
 상단 메뉴 표시줄에서 **View** > **Appearance** > **Move Primary Side Bar Right**를 선택합니다.
 
-### 뷰[](#views)
+### 뷰 {#views}
 
 사이드바에는 여러 특수 뷰가 포함되어 있습니다:
 
@@ -112,7 +60,7 @@ Kiro의 인터페이스는 다음과 같은 주요 구성 요소로 나뉩니다
     -   에이전트 스티어링(Steering) 구성
     -   MCP(모델 컨텍스트 프로토콜) 서버
 
-### 상태 표시줄[](#status-bar)
+### 상태 표시줄 {#status-bar}
 
 인터페이스 하단에 위치한 상태 표시줄은 다음을 제공합니다:
 
@@ -121,7 +69,7 @@ Kiro의 인터페이스는 다음과 같은 주요 구성 요소로 나뉩니다
 -   오류 및 경고 개수
 -   에이전트 상태 표시기
 
-### 명령 팔레트[](#command-palette)
+### 명령 팔레트 {#command-palette}
 
 `Cmd+Shift+P`(Mac) 또는 `Ctrl+Shift+P`(Windows/Linux)를 눌러 Kiro의 명령에 빠르게 액세스하여 다음을 수행합니다:
 
@@ -130,28 +78,10 @@ Kiro의 인터페이스는 다음과 같은 주요 구성 요소로 나뉩니다
 -   설정 구성
 -   에이전트 훅 실행
 
-## 탐색 팁[](#navigation-tips)
+## 탐색 팁 {#navigation-tips}
 
 -   더 빠른 탐색을 위해 [키보드 단축키](#keyboard-shortcuts)를 사용합니다
 -   기능에 빠르게 액세스하려면 명령 팔레트를 활용합니다
 -   자주 사용하는 파일을 고정하여 쉽게 액세스합니다
 -   코드를 비교하거나 참조하려면 분할 뷰를 사용합니다
 -   개인화된 경험을 위해 작업 공간 설정을 구성합니다
-
-페이지 업데이트: 2025년 11월 16일
-
-[첫 프로젝트](/docs/getting-started/first-project/)
-
-[키보드 단축키](/docs/editor/keyboard-shortcuts/)
-
-이 페이지에서
-
--   [주요 인터페이스 구성 요소](#main-interface-components)
--   [에디터](#editor)
--   [채팅 패널](#chat-panel)
--   [뷰](#views)
--   [상태 표시줄](#status-bar)
--   [명령 팔레트](#command-palette)
--   [탐색 팁](#navigation-tips)
-
-* * *

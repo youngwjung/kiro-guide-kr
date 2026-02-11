@@ -1,50 +1,6 @@
-IDECLIAutonomous
-
-[Get started](/docs/)
-
-[Editor](/docs/editor/interface/)
-
-[Specs](/docs/specs/)
-
-[Concepts](/docs/specs/concepts/)
-
-[Correctness](/docs/specs/correctness/)
-
-[Best practices](/docs/specs/best-practices/)
-
-[Chat](/docs/chat/)
-
-[Powers](/docs/powers/)
-
-[Hooks](/docs/hooks/)
-
-[Steering](/docs/steering/)[Agent Skills](/docs/skills/)
-
-[MCP](/docs/mcp/)
-
-[Guides](/docs/guides/)
-
-[Billing for individuals](/docs/billing/)
-
-[Enterprise billing](/docs/enterprise/getting-started/)
-
-[Troubleshooting](/docs/troubleshooting/)
-
-[Privacy and security](/docs/privacy-and-security/)
-
-1.  [Docs](/docs)
-
-3.  [IDE](/docs)
-
-5.  [Specs](/docs/specs)
-
-7.  Best practices
-
-On this page
-
 # Best practices
 
-## How do I import existing requirements?[](#how-do-i-import-existing-requirements)
+## How do I import existing requirements? {#how-do-i-import-existing-requirements}
 
 If your requirements or designs already exist in another system (such as JIRA, Confluence, or Word documents), you have two options:
 
@@ -53,7 +9,7 @@ If your requirements or designs already exist in another system (such as JIRA, C
 2.  **Manual import**: Simply copy your existing requirements (e.g. `foo-prfaq.md`) into a new file in your repo and open a spec chat session and say `#foo-prfaq.md Generate a spec from it`. Kiro will read your requirements, and generate requirement and design specs.
     
 
-## How do I iterate on my specs?[](#how-do-i-iterate-on-my-specs)
+## How do I iterate on my specs? {#how-do-i-iterate-on-my-specs}
 
 Kiro's specifications are designed for continuous refinement, allowing you to update and enhance them as your project evolves. This iterative approach ensures that specifications remain synchronized with changing requirements and technical designs, providing a reliable foundation for development.
 
@@ -64,11 +20,11 @@ Kiro's specifications are designed for continuous refinement, allowing you to up
 3.  **Update tasks**: Navigate to the `tasks.md` file and choose **Update tasks**. This will create new tasks that map to the new requirements.
     
 
-## How do I share specs with my team?[](#how-do-i-share-specs-with-my-team)
+## How do I share specs with my team? {#how-do-i-share-specs-with-my-team}
 
 Specs are designed to be version-controlled, making them easily shareable across your team. Store specs directly in your project repository alongside the code they describe. This keeps all project artifacts together and maintains the connection between requirements and implementation.
 
-## Can I share specs across multiple teams?[](#can-i-share-specs-across-multiple-teams)
+## Can I share specs across multiple teams? {#can-i-share-specs-across-multiple-teams}
 
 Yes, you can share specs across multiple teams by leveraging Git submodules or package references. Here are some best practices for managing shared specs across teams:
 
@@ -81,15 +37,15 @@ Yes, you can share specs across multiple teams by leveraging Git submodules or p
 
 If you have specific needs for cross-project spec management, please share your requirements on our [GitHub issue tracker](https://github.com/kirodotdev) so we can prioritize features that support your workflow.
 
-## Can I start a spec session from a vibe session?[](#can-i-start-a-spec-session-from-a-vibe-session)
+## Can I start a spec session from a vibe session? {#can-i-start-a-spec-session-from-a-vibe-session}
 
 Yes. You can have a vibe conversation and then say `Generate spec`. Kiro will then ask you if you want to start a spec session. If you say yes, it will proceed with generating requirements based on the context of your vibe session.
 
-## Can I execute all the tasks in my spec in a single shot?[](#can-i-execute-all-the-tasks-in-my-spec-in-a-single-shot)
+## Can I execute all the tasks in my spec in a single shot? {#can-i-execute-all-the-tasks-in-my-spec-in-a-single-shot}
 
 Yes, you can execute all the tasks in your `tasks.md` file by clicking the "Run all tasks" button. Note: this will only run incomplete tasks that are marked as required.
 
-## What if some tasks are already implemented?[](#what-if-some-tasks-are-already-implemented)
+## What if some tasks are already implemented? {#what-if-some-tasks-are-already-implemented}
 
 When working on an existing codebase, you might find that some tasks in your spec are already complete because a coworker or you ended up doing it in another session. Here are two ways to handle this:
 
@@ -107,11 +63,11 @@ When working on an existing codebase, you might find that some tasks in your spe
 
 This keeps your task spec accurate.
 
-## How do I reference a spec in chat?[](#how-do-i-reference-a-spec-in-chat)
+## How do I reference a spec in chat? {#how-do-i-reference-a-spec-in-chat}
 
 You can reference any spec from your specs list in chat conversations using the `#spec` context provider. Type `#spec` and press Enter to see a list of available specs, then select the one you want to include. Kiro automatically includes all spec files (requirements.md, design.md, and tasks.md) in the conversation context to ensure responses align with your documented specifications.
 
-## When should I use #spec in chat?[](#when-should-i-use-spec-in-chat)
+## When should I use #spec in chat? {#when-should-i-use-spec-in-chat}
 
 Using `#spec` is particularly helpful when you need context-aware assistance:
 
@@ -124,7 +80,7 @@ Using `#spec` is particularly helpful when you need context-aware assistance:
 
 `#spec:user-authentication implement task 2.3 #spec:user-authentication update the design file to include password reset flow #spec:user-authentication does my current implementation meet the acceptance criteria for task 7.1? #spec:user-authentication why did we choose JWT over session-based authentication?`
 
-## How many specs can I have in a single repo?[](#how-many-specs-can-i-have-in-a-single-repo)
+## How many specs can I have in a single repo? {#how-many-specs-can-i-have-in-a-single-repo}
 
 You can have as many specs as you want in a single repo. We recommend creating multiple specs for different features for your project rather than attempting to just have a single one for your entire codebase.
 
@@ -138,24 +94,3 @@ This approach allows you to:
 -   Maintain focused, manageable spec documents
 -   Iterate on specific functionality without affecting other areas
 -   Collaborate with team members on different features simultaneously
-
-Page updated: January 14, 2026
-
-[Correctness](/docs/specs/correctness/)
-
-[Chat](/docs/chat/)
-
-On this page
-
--   [How do I import existing requirements?](#how-do-i-import-existing-requirements)
--   [How do I iterate on my specs?](#how-do-i-iterate-on-my-specs)
--   [How do I share specs with my team?](#how-do-i-share-specs-with-my-team)
--   [Can I share specs across multiple teams?](#can-i-share-specs-across-multiple-teams)
--   [Can I start a spec session from a vibe session?](#can-i-start-a-spec-session-from-a-vibe-session)
--   [Can I execute all the tasks in my spec in a single shot?](#can-i-execute-all-the-tasks-in-my-spec-in-a-single-shot)
--   [What if some tasks are already implemented?](#what-if-some-tasks-are-already-implemented)
--   [How do I reference a spec in chat?](#how-do-i-reference-a-spec-in-chat)
--   [When should I use #spec in chat?](#when-should-i-use-spec-in-chat)
--   [How many specs can I have in a single repo?](#how-many-specs-can-i-have-in-a-single-repo)
-
-* * *

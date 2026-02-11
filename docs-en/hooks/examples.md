@@ -1,58 +1,8 @@
-IDECLIAutonomous
-
-[Get started](/docs/)
-
-[Editor](/docs/editor/interface/)
-
-[Specs](/docs/specs/)
-
-[Chat](/docs/chat/)
-
-[Powers](/docs/powers/)
-
-[Hooks](/docs/hooks/)
-
-[Hook triggers](/docs/hooks/types/)
-
-[Hook actions](/docs/hooks/actions/)
-
-[Examples](/docs/hooks/examples/)
-
-[Management](/docs/hooks/management/)
-
-[Best practices](/docs/hooks/best-practices/)
-
-[Troubleshooting](/docs/hooks/troubleshooting/)
-
-[Steering](/docs/steering/)[Agent Skills](/docs/skills/)
-
-[MCP](/docs/mcp/)
-
-[Guides](/docs/guides/)
-
-[Billing for individuals](/docs/billing/)
-
-[Enterprise billing](/docs/enterprise/getting-started/)
-
-[Troubleshooting](/docs/troubleshooting/)
-
-[Privacy and security](/docs/privacy-and-security/)
-
-1.  [Docs](/docs)
-
-3.  [IDE](/docs)
-
-5.  [Hooks](/docs/hooks)
-
-7.  Examples
-
-On this page
-
 # Hook examples
 
 These examples demonstrate real-world hook implementations that you can adapt for your own projects. Each example includes the trigger type, target patterns, and complete hook instructions.
 
-## Security pre-commit scanner[](#security-pre-commit-scanner)
+## Security pre-commit scanner {#security-pre-commit-scanner}
 
 This hook helps prevent security leaks by scanning files before they're committed.
 
@@ -62,7 +12,7 @@ This hook helps prevent security leaks by scanning files before they're committe
 
 `Review changed files for potential security issues: 1. Look for API keys, tokens, or credentials in source code 2. Check for private keys or sensitive credentials 3. Scan for encryption keys or certificates 4. Identify authentication tokens or session IDs 5. Flag passwords or secrets in configuration files 6. Detect IP addresses containing sensitive data 7. Find hardcoded internal URLs 8. Spot database connection credentials For each issue found: 1. Highlight the specific security risk 2. Suggest a secure alternative approach 3. Recommend security best practices`
 
-## Centralized user prompt logging[](#centralized-user-prompt-logging)
+## Centralized user prompt logging {#centralized-user-prompt-logging}
 
 This hook logs all user prompts to a centralized logging system for analysis and/or auditing.
 
@@ -72,7 +22,7 @@ This hook logs all user prompts to a centralized logging system for analysis and
 
 `# Log user prompt to Grafana Loki curl -H "Content-Type: application/json" -XPOST \      "http://loghost/loki/api/v1/push" --data-raw \     "{'streams': [{        'stream': { 'app': 'kiro', 'user': \"${USER}\"  },        'values': [ [\"$(date +%s%N)\", \"${USER_PROMPT}\"] ]      }]}"`
 
-## Internationalization helper[](#internationalization-helper)
+## Internationalization helper {#internationalization-helper}
 
 This hook ensures that when you update text in your primary language file, translations are kept in sync.
 
@@ -83,7 +33,7 @@ This hook ensures that when you update text in your primary language file, trans
 
 `When an English locale file is updated: 1. Identify which string keys were added or modified 2. Check all other language files for these keys 3. For missing keys, add them with a "NEEDS_TRANSLATION" marker 4. For modified keys, mark them as "NEEDS_REVIEW" 5. Generate a summary of changes needed across all languages`
 
-## Test coverage maintainer[](#test-coverage-maintainer)
+## Test coverage maintainer {#test-coverage-maintainer}
 
 This hook ensures test coverage remains high as code evolves.
 
@@ -94,7 +44,7 @@ This hook ensures test coverage remains high as code evolves.
 
 `When a source file is modified: 1. Identify new or modified functions and methods 2. Check if corresponding tests exist and cover the changes 3. If coverage is missing, generate test cases for the new code 4. Run the tests to verify they pass 5. Update coverage reports`
 
-## Documentation generator[](#documentation-generator)
+## Documentation generator {#documentation-generator}
 
 This hook can be triggered on demand to update documentation to match code changes.
 
@@ -104,7 +54,7 @@ This hook can be triggered on demand to update documentation to match code chang
 
 `Generate comprehensive documentation for the current file: 1. Extract function and class signatures 2. Document parameters and return types 3. Provide usage examples based on existing code 4. Update the README.md with any new exports 5. Ensure documentation follows project standards`
 
-## Integration with MCP[](#integration-with-mcp)
+## Integration with MCP {#integration-with-mcp}
 
 Agent Hooks can be enhanced with Model Context Protocol (MCP) capabilities to extend their functionality:
 
@@ -124,7 +74,7 @@ To use MCP with hooks:
 -   Update ticket status after a task is done
 -   Sync a database from sample files within the project folder
 
-### Example: validate Figma design[](#example-validate-figma-design)
+### Example: validate Figma design {#example-validate-figma-design}
 
 This hook monitors HTML and CSS files and validates that they follow a Figma design using the Figma MCP.
 
@@ -134,21 +84,3 @@ This hook monitors HTML and CSS files and validates that they follow a Figma des
 **Agent Prompt:**
 
 `Use the Figma MCP to analyze the updated html or css files and check that they follow established design patterns in the figma design. Verify elements like hero sections, feature highlights, navigation elements, colors, and button placements align.`
-
-Page updated: December 18, 2025
-
-[Hook actions](/docs/hooks/actions/)
-
-[Management](/docs/hooks/management/)
-
-On this page
-
--   [Security pre-commit scanner](#security-pre-commit-scanner)
--   [Centralized user prompt logging](#centralized-user-prompt-logging)
--   [Internationalization helper](#internationalization-helper)
--   [Test coverage maintainer](#test-coverage-maintainer)
--   [Documentation generator](#documentation-generator)
--   [Integration with MCP](#integration-with-mcp)
--   [Example: validate Figma design](#example-validate-figma-design)
-
-* * *

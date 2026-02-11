@@ -1,62 +1,6 @@
-IDECLIAutonomous
-
-[Get started](/docs/)
-
-[Editor](/docs/editor/interface/)
-
-[Specs](/docs/specs/)
-
-[Chat](/docs/chat/)
-
-[Powers](/docs/powers/)
-
-[Hooks](/docs/hooks/)
-
-[Steering](/docs/steering/)[Agent Skills](/docs/skills/)
-
-[MCP](/docs/mcp/)
-
-[Guides](/docs/guides/)
-
-[Billing for individuals](/docs/billing/)
-
-[Enterprise billing](/docs/enterprise/getting-started/)
-
-[Onboarding quickstart](/docs/enterprise/getting-started/)
-
-[Subscribe your team](/docs/enterprise/subscribe/)
-
-[Manage subscriptions](/docs/enterprise/subscription-management/)
-
-[Supported regions](/docs/enterprise/supported-regions/)
-
-[Monitor and track](/docs/enterprise/monitor-and-track/)
-
-[Settings](/docs/enterprise/settings/)
-
-[Billing](/docs/enterprise/billing/)
-
-[IAM](/docs/enterprise/iam/)
-
-[Concepts](/docs/enterprise/concepts/)
-
-[Troubleshooting](/docs/troubleshooting/)
-
-[Privacy and security](/docs/privacy-and-security/)
-
-1.  [Docs](/docs)
-
-3.  [IDE](/docs)
-
-5.  [Enterprise billing](/docs/enterprise/getting-started)
-
-7.  Manage subscriptions
-
-On this page
-
 # Managing Kiro subscriptions
 
-## Change Kiro subscription plans[](#change-kiro-subscription-plans)
+## Change Kiro subscription plans {#change-kiro-subscription-plans}
 
 1.  Sign in to the AWS Management Console.
 2.  Switch to the Kiro console. If you don't see it, you might be in the wrong AWS Region.
@@ -69,7 +13,7 @@ On this page
 
 To learn about what's offered at each subscription tier, see [Enterprise billing](../billing).
 
-## Unsubscribe Kiro users[](#unsubscribe-kiro-users)
+## Unsubscribe Kiro users {#unsubscribe-kiro-users}
 
 1.  Sign in to the AWS Management Console.
 2.  Switch to the Kiro console. If you don't see it, you might be in the wrong AWS Region.
@@ -81,7 +25,7 @@ To learn about what's offered at each subscription tier, see [Enterprise billing
 
 After users unsubscribe, their subscriptions are marked as **Canceled**. They will lose access immediately and can no longer access paid Kiro features.
 
-## Enable overages for Kiro users[](#enable-overages-for-kiro-users)
+## Enable overages for Kiro users {#enable-overages-for-kiro-users}
 
 You might want to enable overages to give users the ability to continue working when they exceed their plan limits. Enabling overages has the following advantages:
 
@@ -100,7 +44,7 @@ By default, overages are *disabled*. Once enabled, overages become available to 
 
 Setting custom caps for overages is not yet supported (coming soon).
 
-## Subscription statuses[](#subscription-statuses)
+## Subscription statuses {#subscription-statuses}
 
 You can view the status of your users' subscriptions on the **Subscriptions** page of the Kiro console. The statuses on the **User** tab are:
 
@@ -111,18 +55,3 @@ You can view the status of your users' subscriptions on the **Subscriptions** pa
 **Info**
 
 There are no statuses on the **Groups** tab since subscriptions are assigned to users, not groups.
-
-Page updated: January 12, 2026
-
-[Subscribe your team](/docs/enterprise/subscribe/)
-
-[Supported regions](/docs/enterprise/supported-regions/)
-
-On this page
-
--   [Change Kiro subscription plans](#change-kiro-subscription-plans)
--   [Unsubscribe Kiro users](#unsubscribe-kiro-users)
--   [Enable overages for Kiro users](#enable-overages-for-kiro-users)
--   [Subscription statuses](#subscription-statuses)
-
-* * *

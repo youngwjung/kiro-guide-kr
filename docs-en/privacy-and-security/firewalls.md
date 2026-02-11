@@ -1,58 +1,8 @@
-IDECLIAutonomous
-
-[Get started](/docs/)
-
-[Editor](/docs/editor/interface/)
-
-[Specs](/docs/specs/)
-
-[Chat](/docs/chat/)
-
-[Powers](/docs/powers/)
-
-[Hooks](/docs/hooks/)
-
-[Steering](/docs/steering/)[Agent Skills](/docs/skills/)
-
-[MCP](/docs/mcp/)
-
-[Guides](/docs/guides/)
-
-[Billing for individuals](/docs/billing/)
-
-[Enterprise billing](/docs/enterprise/getting-started/)
-
-[Troubleshooting](/docs/troubleshooting/)
-
-[Privacy and security](/docs/privacy-and-security/)
-
-[Data protection](/docs/privacy-and-security/data-protection/)
-
-[Code references](/docs/privacy-and-security/code-references/)
-
-[Compliance validation](/docs/privacy-and-security/compliance-validation/)
-
-[Infrastructure security](/docs/privacy-and-security/infrastructure-security/)
-
-[Firewalls, proxies, and data perimeters](/docs/privacy-and-security/firewalls/)
-
-[VPC endpoints (AWS PrivateLink)](/docs/privacy-and-security/vpc-endpoints/)
-
-1.  [Docs](/docs)
-
-3.  [IDE](/docs)
-
-5.  [Privacy and security](/docs/privacy-and-security)
-
-7.  Firewalls, proxies, and data perimeters
-
-On this page
-
 # Configuring a firewall, proxy server, or data perimeter for Kiro
 
 If you're using a firewall, proxy server, or [data perimeter](https://aws.amazon.com/identity/data-perimeters-on-aws/), make sure to allowlist traffic to the following URLs and Amazon Resource Names (ARNs) so that Kiro works as expected.
 
-## General urls to allowlist[](#general-urls-to-allowlist)
+## General urls to allowlist {#general-urls-to-allowlist}
 
 In the following URLs, replace:
 
@@ -77,15 +27,3 @@ In the following URLs, replace:
 | [https://cognito-identity.us-east-1.amazonaws.com](https://cognito-identity.us-east-1.amazonaws.com) | Kiro, telemetry |
 | [https://prod.us-east-1.telemetry.desktop.kiro.dev](https://prod.us-east-1.telemetry.desktop.kiro.dev) | Telemetry |
 | [https://prod.us-east-1.auth.desktop.kiro.dev](https://prod.us-east-1.auth.desktop.kiro.dev) | Authentication |
-
-Page updated: January 7, 2026
-
-[Infrastructure security](/docs/privacy-and-security/infrastructure-security/)
-
-[VPC endpoints (AWS PrivateLink)](/docs/privacy-and-security/vpc-endpoints/)
-
-On this page
-
--   [General urls to allowlist](#general-urls-to-allowlist)
-
-* * *

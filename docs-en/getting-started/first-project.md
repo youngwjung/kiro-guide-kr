@@ -1,52 +1,8 @@
-IDECLIAutonomous
-
-[Get started](/docs/)
-
-[Installation](/docs/getting-started/installation/)
-
-[Authentication](/docs/getting-started/authentication/)
-
-[Your first project](/docs/getting-started/first-project/)
-
-[Editor](/docs/editor/interface/)
-
-[Specs](/docs/specs/)
-
-[Chat](/docs/chat/)
-
-[Powers](/docs/powers/)
-
-[Hooks](/docs/hooks/)
-
-[Steering](/docs/steering/)[Agent Skills](/docs/skills/)
-
-[MCP](/docs/mcp/)
-
-[Guides](/docs/guides/)
-
-[Billing for individuals](/docs/billing/)
-
-[Enterprise billing](/docs/enterprise/getting-started/)
-
-[Troubleshooting](/docs/troubleshooting/)
-
-[Privacy and security](/docs/privacy-and-security/)
-
-1.  [Docs](/docs)
-
-3.  [IDE](/docs)
-
-5.  [Getting Started](/docs/getting-started)
-
-7.  First Project
-
-On this page
-
 # Your first project
 
 This guide walks you through Kiro's essential features by working with a real project. You'll learn how to use steering files, specs, hooks, and MCP servers to enhance your development workflow.
 
-## Prerequisites[](#prerequisites)
+## Prerequisites {#prerequisites}
 
 Before starting, ensure you have:
 
@@ -54,7 +10,7 @@ Before starting, ensure you have:
 -   A project to work with (either an existing project or a new one)
 -   Basic familiarity with your project's structure and technology stack
 
-## Open your project[](#open-your-project)
+## Open your project {#open-your-project}
 
 1.  **Launch Kiro** and open your project:
     
@@ -70,7 +26,7 @@ Before starting, ensure you have:
     -   The chat pane should be open by default
     -   This opens Kiro's conversational interface where you can interact with the AI
 
-## Set up Steering files[](#set-up-steering-files)
+## Set up Steering files {#set-up-steering-files}
 
 Steering files provide context about your project, helping Kiro understand your codebase, conventions, and requirements.
 
@@ -82,7 +38,7 @@ To get started choose `Generate Steering Docs` from the Kiro pane. Kiro generate
 
 You can also create custom steering files by clicking the `+` button in the steering section and add things like coding standards, and workflows, and team best practices. Learn about steering [here](/docs/steering/).
 
-## Build features with Specs[](#build-features-with-specs)
+## Build features with Specs {#build-features-with-specs}
 
 Specs transform high-level feature ideas into detailed implementation plans through three phases:
 
@@ -90,7 +46,7 @@ Specs transform high-level feature ideas into detailed implementation plans thro
 2.  **Design** - Technical architecture and implementation approach
 3.  **Tasks** - Discrete, trackable implementation steps
 
-### Create your first Spec[](#create-your-first-spec)
+### Create your first Spec {#create-your-first-spec}
 
 1.  **Start a New Spec**:
     
@@ -106,7 +62,7 @@ Specs transform high-level feature ideas into detailed implementation plans thro
     -   **Design Phase**: Technical architecture and component design will be documented
     -   **Implementation Phase**: Discrete tasks will be generated for execution
 
-### Execute Spec tasks[](#execute-spec-tasks)
+### Execute Spec tasks {#execute-spec-tasks}
 
 Once your spec is complete:
 
@@ -116,7 +72,7 @@ Once your spec is complete:
 
 ![hooks](../assets/images/fa3e3630.gif)
 
-## Automate workflows with Hooks[](#automate-workflows-with-hooks)
+## Automate workflows with Hooks {#automate-workflows-with-hooks}
 
 Agent Hooks eliminate manual work by automatically executing predefined actions when:
 
@@ -142,7 +98,7 @@ To get started:
 
 ![hooks](../assets/images/1f8da8a9.gif)
 
-## Extend capabilities with MCP[](#extend-capabilities-with-mcp)
+## Extend capabilities with MCP {#extend-capabilities-with-mcp}
 
 Model Context Protocol (MCP) allows Kiro to:
 
@@ -151,7 +107,7 @@ Model Context Protocol (MCP) allows Kiro to:
 -   Use domain-specific tools and utilities
 -   Connect to databases and cloud services
 
-### Set up MCP[](#set-up-mcp)
+### Set up MCP {#set-up-mcp}
 
 1.  Open the Kiro panel by clicking the Kiro Ghost icon in the activity bar. First enable MCPs, and then click the edit button (pencil icon) next to MCP in the panel
     
@@ -164,7 +120,7 @@ Model Context Protocol (MCP) allows Kiro to:
     `{   "mcpServers": {    "web-search": {      "command": "uvx",      "args": ["mcp-server-brave-search"],      "env": {        "BRAVE_API_KEY": "your-api-key-here"      },      "disabled": false,      "autoApprove": ["search"]    }  } }`
     
 
-### Use MCP tools[](#use-mcp-tools)
+### Use MCP tools {#use-mcp-tools}
 
 Once configured, you can use MCP tools in several ways:
 
@@ -178,32 +134,10 @@ Once configured, you can use MCP tools in several ways:
     -   Combine MCP with hooks and specs:
     -   Example: `Create a hook that uses the web search MCP to find relevant documentation when I create new component files`
 
-## Next steps[](#next-steps)
+## Next steps {#next-steps}
 
 Now that you've experienced Kiro's core features:
 
 -   **Try the Interactive Tutorial**: Work through our [hands-on game development tutorial](/docs/guides/learn-by-playing)
 -   **Learn more about specs**: Check out the [specs documentation](/docs/specs) to learn more about the concepts and how they work
 -   **Join the Community**: Connect with other Kiro users and share your experiences on our [Discord server](https://discord.gg/kirodotdev)
-
-Page updated: November 16, 2025
-
-[Authentication](/docs/getting-started/authentication/)
-
-[Interface](/docs/editor/interface/)
-
-On this page
-
--   [Prerequisites](#prerequisites)
--   [Open your project](#open-your-project)
--   [Set up Steering files](#set-up-steering-files)
--   [Build features with Specs](#build-features-with-specs)
--   [Create your first Spec](#create-your-first-spec)
--   [Execute Spec tasks](#execute-spec-tasks)
--   [Automate workflows with Hooks](#automate-workflows-with-hooks)
--   [Extend capabilities with MCP](#extend-capabilities-with-mcp)
--   [Set up MCP](#set-up-mcp)
--   [Use MCP tools](#use-mcp-tools)
--   [Next steps](#next-steps)
-
-* * *

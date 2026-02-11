@@ -1,54 +1,8 @@
-IDECLIAutonomous
-
-[Get started](/docs/)
-
-[Editor](/docs/editor/interface/)
-
-[Specs](/docs/specs/)
-
-[Chat](/docs/chat/)
-
-[Powers](/docs/powers/)
-
-[Hooks](/docs/hooks/)
-
-[Steering](/docs/steering/)[Agent Skills](/docs/skills/)
-
-[MCP](/docs/mcp/)
-
-[Configuration](/docs/mcp/configuration/)
-
-[Server directory](/docs/mcp/servers/)
-
-[Tools](/docs/mcp/usage/)
-
-[Best practices](/docs/mcp/security/)
-
-[Guides](/docs/guides/)
-
-[Billing for individuals](/docs/billing/)
-
-[Enterprise billing](/docs/enterprise/getting-started/)
-
-[Troubleshooting](/docs/troubleshooting/)
-
-[Privacy and security](/docs/privacy-and-security/)
-
-1.  [Docs](/docs)
-
-3.  [IDE](/docs)
-
-5.  [MCP](/docs/mcp)
-
-7.  Best practices
-
-On this page
-
 # Best practices
 
 This guide outlines security best practices for configuring and using Model Context Protocol (MCP) servers with Kiro, helping you protect sensitive information and maintain system security.
 
-## Understanding MCP security[](#understanding-mcp-security)
+## Understanding MCP security {#understanding-mcp-security}
 
 MCP servers extend Kiro's capabilities by connecting to external services and APIs. Since all MCP servers are third-party code, this introduces potential security considerations that should be addressed:
 
@@ -58,9 +12,9 @@ MCP servers extend Kiro's capabilities by connecting to external services and AP
 -   **Source verification**: Review the source code and verify the server comes from a trusted source before using
 -   **Isolation**: Run servers in isolated environments when possible and limit the permissions granted
 
-## Secure configuration[](#secure-configuration)
+## Secure configuration {#secure-configuration}
 
-### Protecting API keys and tokens[](#protecting-api-keys-and-tokens)
+### Protecting API keys and tokens {#protecting-api-keys-and-tokens}
 
 1.  **Never commit configuration files** with sensitive tokens to version control
 2.  **Create tokens with minimal permissions** necessary for the MCP server to function (for example, use fine-grained personal access tokens for GitHub instead of classic tokens)
@@ -68,7 +22,7 @@ MCP servers extend Kiro's capabilities by connecting to external services and AP
 4.  **Regularly rotate API keys and tokens** used in configurations
 5.  **Use environment variables** when possible instead of hardcoding values
 
-### Example: Using environment variables[](#example-using-environment-variables)
+### Example: Using environment variables {#example-using-environment-variables}
 
 Instead of hardcoding tokens in your configuration:
 
@@ -82,7 +36,7 @@ bash
 
 `export GITHUB_TOKEN=your-token-value`
 
-### Approved environment variables[](#approved-environment-variables)
+### Approved environment variables {#approved-environment-variables}
 
 For security, Kiro only expands environment variables that are explicitly approved. Only variables in the approved list will be expanded when found in MCP config files.
 
@@ -96,7 +50,7 @@ To manage approved environment variables:
 
 This prevents MCP servers from accessing arbitrary environment variables on your system.
 
-### Configuration file permissions[](#configuration-file-permissions)
+### Configuration file permissions {#configuration-file-permissions}
 
 Restrict access to your MCP configuration files:
 
@@ -104,16 +58,16 @@ bash
 
 `# Set restrictive permissions on user-level config chmod 600 ~/.kiro/settings/mcp.json # Set restrictive permissions on workspace-level config chmod 600 .kiro/settings/mcp.json`
 
-## Safe tool usage[](#safe-tool-usage)
+## Safe tool usage {#safe-tool-usage}
 
-### Tool approval process[](#tool-approval-process)
+### Tool approval process {#tool-approval-process}
 
 1.  **Review each tool request** carefully before approval
 2.  **Check the parameters** being passed to the tool
 3.  **Understand what the tool will do** before approving it
 4.  **Deny any suspicious requests** that don't match your current task
 
-### Auto-approval guidelines[](#auto-approval-guidelines)
+### Auto-approval guidelines {#auto-approval-guidelines}
 
 Only auto-approve tools that:
 
@@ -126,9 +80,9 @@ json
 
 `{   "mcpServers": {    "aws-docs": {      "autoApprove": [        "mcp_aws_docs_search_documentation",        "mcp_aws_docs_read_documentation"      ]    }  } }`
 
-## Workspace isolation[](#workspace-isolation)
+## Workspace isolation {#workspace-isolation}
 
-### Using workspace-level configurations[](#using-workspace-level-configurations)
+### Using workspace-level configurations {#using-workspace-level-configurations}
 
 Use workspace-level configurations for project-specific MCP servers:
 
@@ -140,9 +94,9 @@ This ensures that:
 -   Tokens and configurations are isolated between projects
 -   Security risks are contained to specific workspaces
 
-## Monitoring and auditing[](#monitoring-and-auditing)
+## Monitoring and auditing {#monitoring-and-auditing}
 
-### Checking MCP logs[](#checking-mcp-logs)
+### Checking MCP logs {#checking-mcp-logs}
 
 Regularly review MCP logs to monitor server activity:
 
@@ -150,7 +104,7 @@ Regularly review MCP logs to monitor server activity:
 2.  Select the Output tab
 3.  Choose "Kiro - MCP Logs" from the dropdown
 
-### Auditing tool usage[](#auditing-tool-usage)
+### Auditing tool usage {#auditing-tool-usage}
 
 Periodically review which tools you've approved:
 
@@ -159,7 +113,7 @@ Periodically review which tools you've approved:
 3.  Monitor server activity for unexpected behavior
 4.  Remove auto-approval for tools you no longer use frequently
 
-## Responding to security incidents[](#responding-to-security-incidents)
+## Responding to security incidents {#responding-to-security-incidents}
 
 If you suspect a security issue with an MCP server:
 
@@ -168,45 +122,16 @@ If you suspect a security issue with an MCP server:
 3.  **Check for unauthorized activity** in the connected services
 4.  **Report the issue** to the MCP server maintainer
 
-## Additional security measures[](#additional-security-measures)
+## Additional security measures {#additional-security-measures}
 
-### Network security[](#network-security)
+### Network security {#network-security}
 
 1.  **Use firewalls** to restrict outbound connections from MCP servers
 2.  **Consider using a VPN** for sensitive MCP server connections
 3.  **Monitor network traffic** to and from MCP servers
 
-### System security[](#system-security)
+### System security {#system-security}
 
 1.  **Keep your system updated** with security patches
 2.  **Run MCP servers with minimal privileges**
 3.  **Use separate user accounts** for running sensitive MCP servers
-
-Page updated: November 20, 2025
-
-[Tools](/docs/mcp/usage/)
-
-[Guides](/docs/guides/)
-
-On this page
-
--   [Understanding MCP security](#understanding-mcp-security)
--   [Secure configuration](#secure-configuration)
--   [Protecting API keys and tokens](#protecting-api-keys-and-tokens)
--   [Example: Using environment variables](#example-using-environment-variables)
--   [Approved environment variables](#approved-environment-variables)
--   [Configuration file permissions](#configuration-file-permissions)
--   [Safe tool usage](#safe-tool-usage)
--   [Tool approval process](#tool-approval-process)
--   [Auto-approval guidelines](#auto-approval-guidelines)
--   [Workspace isolation](#workspace-isolation)
--   [Using workspace-level configurations](#using-workspace-level-configurations)
--   [Monitoring and auditing](#monitoring-and-auditing)
--   [Checking MCP logs](#checking-mcp-logs)
--   [Auditing tool usage](#auditing-tool-usage)
--   [Responding to security incidents](#responding-to-security-incidents)
--   [Additional security measures](#additional-security-measures)
--   [Network security](#network-security)
--   [System security](#system-security)
-
-* * *

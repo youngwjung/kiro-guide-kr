@@ -1,55 +1,3 @@
-IDECLIAutonomous
-
-[Get started](/docs/)
-
-[Editor](/docs/editor/interface/)
-
-[Interface](/docs/editor/interface/)
-
-[Keyboard shortcuts](/docs/editor/keyboard-shortcuts/)
-
-[Codebase indexing](/docs/editor/codebase-indexing/)
-
-[Source control](/docs/editor/source-control/)
-
-[Multi-root workspaces](/docs/editor/multi-root-workspaces/)
-
-[Kiroignore](/docs/editor/kiroignore/)
-
-[Extension registry](/docs/editor/extension-registry/)
-
-[Specs](/docs/specs/)
-
-[Chat](/docs/chat/)
-
-[Powers](/docs/powers/)
-
-[Hooks](/docs/hooks/)
-
-[Steering](/docs/steering/)[Agent Skills](/docs/skills/)
-
-[MCP](/docs/mcp/)
-
-[Guides](/docs/guides/)
-
-[Billing for individuals](/docs/billing/)
-
-[Enterprise billing](/docs/enterprise/getting-started/)
-
-[Troubleshooting](/docs/troubleshooting/)
-
-[Privacy and security](/docs/privacy-and-security/)
-
-1.  [Docs](/docs)
-
-3.  [IDE](/docs)
-
-5.  [Editor](/docs/editor/interface)
-
-7.  Multi-root workspaces
-
-On this page
-
 # Multi-root Workspaces
 
 A typical Kiro workspace contains a single “root” folder, e.g., `/users/bob/my-project`. However, Kiro also supports workspaces that contain multiple roots, e.g., a single workspace that contains both `/users/bob/my-project` and `/shared/utils/crypto` as top-level folders.
@@ -58,7 +6,7 @@ You can create a multi-root workspace from a single-root workspace by using **Fi
 
 For single-root workspaces, Kiro stores and retrieves artifacts such as specs, steering files, hooks, etc. from the `.kiro` subfolder under that single root, e.g., in `/users/bob/my-project/.kiro` . For multi-root workspaces, Kiro supports storing and retrieving these artifacts from the `.kiro` subfolder under *each* of the root folders. The exact behavior of Kiro in a multi-root workspace scenario is described below.
 
-## Core functionality[](#core-functionality)
+## Core functionality {#core-functionality}
 
 Kiro will resolve file paths intelligently across the root folders as it navigates and updates your multi-root workspace.
 
@@ -66,13 +14,13 @@ Kiro will resolve file paths intelligently across the root folders as it navigat
 
 When adding a file to context using the [#file](/docs/chat/#context-providers) context provider, in cases of ambiguity where there are multiple files with that same name in different root folders, Kiro will display a list of matching files along with their path so you can select the correct one.
 
-## Specs[](#specs)
+## Specs {#specs}
 
 Kiro will retrieve all [spec](/docs/specs/) files from the `.kiro` subfolder under each of the root folders, and display them as a unified list in the **Specs** section of the Kiro panel. The name of the containing root folder is displayed next to each spec.
 
 You can ask Kiro to work on a spec defined under any of the root folders. When creating a new spec, Kiro will determine the appropriate root folder to place the spec into.
 
-## Steering files[](#steering-files)
+## Steering files {#steering-files}
 
 Kiro will retrieve all [steering](/docs/steering/) files from the `.kiro` subfolder under each of the root folders, and display them as a unified list in the **Agent Steering** section of the Kiro panel, under the **Workspace** group. The name of the containing root folder is displayed next to each workspace steering file.
 
@@ -80,7 +28,7 @@ Steering files with the “[Always Included](/docs/steering/#always-included-def
 
 When creating a new workspace steering file, you will be prompted to pick the root folder to save the steering file into.
 
-## Hooks[](#hooks)
+## Hooks {#hooks}
 
 Kiro will retrieve all [hooks](/docs/hooks/) from the `.kiro` subfolder under each of the root folders, and display them as a unified list within the **Agent Hooks** section of the Kiro panel. The name of the containing root folder is displayed next to each hook.
 
@@ -88,26 +36,10 @@ Hooks (File Create, File Save, and File Delete) will be triggered only when the 
 
 When creating a new hook, you will be prompted to pick the root folder to save the hook into.
 
-## MCP servers[](#mcp-servers)
+## MCP servers {#mcp-servers}
 
 Kiro will retrieve all [MCP server](/docs/mcp/) definitions from the `.kiro` subfolder under each of the root folders, and display them as a unified list in the **MCP Servers** section of the Kiro panel.
 
 All MCP servers defined in all the roots are initialized at startup. In case two root folders define an MCP server with the same name, the server definition in the last defining root is used. The servers are launched with the first root folder as their current working directory, regardless of the root folder that a server was defined in.
 
 When you click on the **Open MCP config** button in the **MCP Servers** section of the Kiro panel, you are shown the user-level (global) MCP configuration file by default, and you can then click on the **Workspace Config** button to view the workspace-level configuration. When you click on that button in a multi-root workspace, you will be prompted to pick the root folder for which to view the MCP configuration.
-
-Page updated: November 15, 2025
-
-[Source control](/docs/editor/source-control/)
-
-[Kiroignore](/docs/editor/kiroignore/)
-
-On this page
-
--   [Core functionality](#core-functionality)
--   [Specs](#specs)
--   [Steering files](#steering-files)
--   [Hooks](#hooks)
--   [MCP servers](#mcp-servers)
-
-* * *

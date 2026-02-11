@@ -1,59 +1,3 @@
-IDECLIAutonomous
-
-[Get started](/docs/)
-
-[Editor](/docs/editor/interface/)
-
-[Specs](/docs/specs/)
-
-[Chat](/docs/chat/)
-
-[Powers](/docs/powers/)
-
-[Hooks](/docs/hooks/)
-
-[Steering](/docs/steering/)[Agent Skills](/docs/skills/)
-
-[MCP](/docs/mcp/)
-
-[Guides](/docs/guides/)
-
-[Billing for individuals](/docs/billing/)
-
-[Enterprise billing](/docs/enterprise/getting-started/)
-
-[Onboarding quickstart](/docs/enterprise/getting-started/)
-
-[Subscribe your team](/docs/enterprise/subscribe/)
-
-[Manage subscriptions](/docs/enterprise/subscription-management/)
-
-[Supported regions](/docs/enterprise/supported-regions/)
-
-[Monitor and track](/docs/enterprise/monitor-and-track/)
-
-[Settings](/docs/enterprise/settings/)
-
-[Billing](/docs/enterprise/billing/)
-
-[IAM](/docs/enterprise/iam/)
-
-[Concepts](/docs/enterprise/concepts/)
-
-[Troubleshooting](/docs/troubleshooting/)
-
-[Privacy and security](/docs/privacy-and-security/)
-
-1.  [Docs](/docs)
-
-3.  [IDE](/docs)
-
-5.  [Enterprise billing](/docs/enterprise/getting-started)
-
-7.  IAM
-
-On this page
-
 # How Kiro works with identity and access management (IAM)
 
 To access the Kiro console and perform tasks related to your Kiro subscription, you need permissions provisioned through AWS Identity and Access Management (IAM). AWS IAM is an AWS service that helps an administrator securely control access to AWS resources and is available at no additional charge.
@@ -62,7 +6,7 @@ To enable access, you can create an identity-based policy with the necessary per
 
 In addition, Kiro uses AWS IAM service-linked roles. A service-linked role is a unique type of IAM role that is linked directly to Kiro, rather than to an identity, and they are automatically created for you when you subscribe. For more information, see [Service-linked roles for Kiro](#service-linked-roles-for-kiro).
 
-## Identity-based policies for Kiro[](#identity-based-policies-for-kiro)
+## Identity-based policies for Kiro {#identity-based-policies-for-kiro}
 
 Identity-based policies are JSON permissions policy documents that you can attach to an identity, such as an IAM user, group of users, or role. These policies control what actions users and roles can perform, on which resources, and under what conditions.
 
@@ -70,7 +14,7 @@ To subscribe users and configure your subscription, you need the permissions def
 
 To learn how to create an identity-based policy, see [Define custom IAM permissions with customer managed policies](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_create.html) in the *AWS IAM User Guide*.
 
-### Policy: allow administrators to configure Kiro and subscribe users[](#policy-allow-administrators-to-configure-kiro-and-subscribe-users)
+### Policy: allow administrators to configure Kiro and subscribe users {#policy-allow-administrators-to-configure-kiro-and-subscribe-users}
 
 The following example policy grants permissions to perform actions in the Kiro console. The Kiro console is where you subscribe users to Kiro, configure Kiro’s integration with AWS IAM Identity Center and AWS Organizations, and manage subscription settings. This policy also includes permissions to create and configure customer managed KMS keys.
 
@@ -80,7 +24,7 @@ json
 
 `{   "Version":"2012-10-17",  "Statement": [    {      "Effect": "Allow",      "Action": [        "sso:ListInstances",        "sso:CreateInstance",        "sso:CreateApplication",        "sso:PutApplicationAuthenticationMethod",        "sso:PutApplicationGrant",        "sso:PutApplicationAssignmentConfiguration",        "sso:ListApplications",        "sso:GetSharedSsoConfiguration",        "sso:DescribeInstance",        "sso:PutApplicationAccessScope",        "sso:DescribeApplication",        "sso:DeleteApplication",        "sso:CreateApplicationAssignment",        "sso:DeleteApplicationAssignment",        "sso:UpdateApplication",        "sso:DescribeRegisteredRegions",        "sso:GetSSOStatus"      ],      "Resource": [        "*"      ]    },    {      "Effect": "Allow",      "Action": [        "iam:ListRoles"      ],      "Resource": [        "*"      ]    },    {      "Effect": "Allow",      "Action": [        "identitystore:DescribeUser"      ],      "Resource": [        "*"      ]    },    {      "Effect": "Allow",      "Action": [        "sso-directory:GetUserPoolInfo",        "sso-directory:DescribeUser",        "sso-directory:DescribeUsers",        "sso-directory:DescribeGroups",        "sso-directory:SearchGroups",        "sso-directory:SearchUsers",        "sso-directory:DescribeDirectory"      ],      "Resource": [        "*"      ]    },    {      "Effect": "Allow",      "Action": [        "signin:ListTrustedIdentityPropagationApplicationsForConsole",        "signin:CreateTrustedIdentityPropagationApplicationForConsole"      ],      "Resource": [        "*"      ]    },    {      "Effect": "Allow",      "Action": [        "user-subscriptions:ListClaims",        "user-subscriptions:ListApplicationClaims",        "user-subscriptions:ListUserSubscriptions",        "user-subscriptions:CreateClaim",        "user-subscriptions:DeleteClaim",        "user-subscriptions:UpdateClaim",        "user-subscriptions:SetOverageConfig"      ],      "Resource": [        "*"      ]    },    {      "Effect": "Allow",      "Action": [        "organizations:DescribeAccount",        "organizations:DescribeOrganization",        "organizations:ListAWSServiceAccessForOrganization",        "organizations:DisableAWSServiceAccess",        "organizations:EnableAWSServiceAccess"      ],      "Resource": [        "*"      ]    },    {      "Effect": "Allow",      "Action": [        "kms:ListAliases",        "kms:CreateGrant",        "kms:Encrypt",        "kms:Decrypt",        "kms:GenerateDataKey*",        "kms:RetireGrant",        "kms:DescribeKey"      ],      "Resource": [        "*"      ]    },    {      "Effect": "Allow",      "Action": [        "codeguru-security:UpdateAccountConfiguration"      ],      "Resource": [        "*"      ]    },    {      "Effect": "Allow",      "Action": [        "iam:CreateServiceLinkedRole"      ],      "Resource": [        "arn:aws:iam::*:role/aws-service-role/q.amazonaws.com/AWSServiceRoleForAmazonQDeveloper"      ]    },    {      "Effect": "Allow",      "Action": [        "codewhisperer:UpdateProfile",        "codewhisperer:ListProfiles",        "codewhisperer:TagResource",        "codewhisperer:UnTagResource",        "codewhisperer:ListTagsForResource",        "codewhisperer:CreateProfile"      ],      "Resource": [        "*"      ]    },    {      "Effect": "Allow",      "Action": [        "q:ListDashboardMetrics",        "q:CreateAssignment",        "q:DeleteAssignment"      ],      "Resource": [        "*"      ]    },    {      "Effect": "Allow",      "Action": [        "cloudwatch:GetMetricData",        "cloudwatch:ListMetrics"      ],      "Resource": [        "*"      ]    }  ] }`
 
-## Service-linked roles for Kiro[](#service-linked-roles-for-kiro)
+## Service-linked roles for Kiro {#service-linked-roles-for-kiro}
 
 A service-linked role is a unique type of IAM role that is linked directly to Kiro. Service-linked roles are predefined by AWS and include all the permissions that Kiro requires to call other AWS services on your behalf.
 
@@ -93,7 +37,7 @@ There are two service-linked roles that will be created for you when you subscri
 -   [AWSServiceRoleForUserSubscriptions](#service-linked-role-awsserviceroleforusersubscriptions)
 -   [AWSServiceRoleForAmazonQDeveloper](#service-linked-role-awsserviceroleforamazonqdeveloper)
 
-### Service-linked role: AWSServiceRoleForUserSubscriptions[](#service-linked-role-awsserviceroleforusersubscriptions)
+### Service-linked role: AWSServiceRoleForUserSubscriptions {#service-linked-role-awsserviceroleforusersubscriptions}
 
 Kiro uses the service-linked role named **AWSServiceRoleForUserSubscriptions**. This role grants permissions for Kiro to access your IAM Identity Center resources in order to automatically update your subscriptions.
 
@@ -115,7 +59,7 @@ The role permissions policy named AWSServiceRoleForUserSubscriptions allows Kiro
 
 You must configure permissions to allow your users, groups, or roles to create, edit, or delete a service-linked role. For more information, see [Service-linked role permissions](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create-service-linked-role.html#service-linked-role-permissions) in the *AWS IAM User Guide*.
 
-### Service-linked role: AWSServiceRoleForAmazonQDeveloper[](#service-linked-role-awsserviceroleforamazonqdeveloper)
+### Service-linked role: AWSServiceRoleForAmazonQDeveloper {#service-linked-role-awsserviceroleforamazonqdeveloper}
 
 Kiro uses the service-linked role named **AWSServiceRoleForAmazonQDeveloper**. This role grants permissions for Kiro to access data in your account to calculate billing, provides access to create and access security reports in Amazon CodeGuru, and emit data to CloudWatch.
 
@@ -129,7 +73,7 @@ The role permissions policy named AWSServiceRoleForAmazonQDeveloper allows Kiro 
 
 You must configure permissions to allow your users, groups, or roles to create, edit, or delete a service-linked role. For more information, see [Service-linked role permissions](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create-service-linked-role.html#service-linked-role-permissions) in the *AWS IAM User Guide*.
 
-### Managing service-linked roles[](#managing-service-linked-roles)
+### Managing service-linked roles {#managing-service-linked-roles}
 
 You don't need to manually create a service-linked role. When you create a profile for Kiro in the AWS Management Console, Kiro creates the service-linked role for you. If you delete this service-linked role, and then need to create it again, you can use the same process to recreate the role in your account.
 
@@ -143,7 +87,7 @@ If you no longer need to use a feature or service that requires a service-linked
 
 Note: If Kiro is using the role when you try to delete the resources, then the deletion might fail. If that happens, wait for a few minutes and try the operation again.
 
-### Supported regions for Kiro service-linked roles[](#supported-regions-for-kiro-service-linked-roles)
+### Supported regions for Kiro service-linked roles {#supported-regions-for-kiro-service-linked-roles}
 
 You can use the AWSServiceRoleForUserSubscriptions and AWSServiceRoleForAmazonQDeveloper roles in the following AWS Regions. For more information on Regions, see [AWS Regions and endpoints](https://docs.aws.amazon.com/general/latest/gr/rande.html) in the *AWS General Reference*.
 
@@ -151,21 +95,3 @@ You can use the AWSServiceRoleForUserSubscriptions and AWSServiceRoleForAmazonQD
 | --- | --- |
 | US East (N. Virginia) | us-east-1 |
 | Europe (Frankfurt) | eu-central-1 |
-
-Page updated: January 21, 2026
-
-[Billing](/docs/enterprise/billing/)
-
-[Concepts](/docs/enterprise/concepts/)
-
-On this page
-
--   [Identity-based policies for Kiro](#identity-based-policies-for-kiro)
--   [Policy: allow administrators to configure Kiro and subscribe users](#policy-allow-administrators-to-configure-kiro-and-subscribe-users)
--   [Service-linked roles for Kiro](#service-linked-roles-for-kiro)
--   [Service-linked role: AWSServiceRoleForUserSubscriptions](#service-linked-role-awsserviceroleforusersubscriptions)
--   [Service-linked role: AWSServiceRoleForAmazonQDeveloper](#service-linked-role-awsserviceroleforamazonqdeveloper)
--   [Managing service-linked roles](#managing-service-linked-roles)
--   [Supported regions for Kiro service-linked roles](#supported-regions-for-kiro-service-linked-roles)
-
-* * *

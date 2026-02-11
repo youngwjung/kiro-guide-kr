@@ -1,74 +1,10 @@
-IDECLIAutonomous
-
-[Get started](/docs/)
-
-[Editor](/docs/editor/interface/)
-
-[Specs](/docs/specs/)
-
-[Chat](/docs/chat/)
-
-[Powers](/docs/powers/)
-
-[Hooks](/docs/hooks/)
-
-[Steering](/docs/steering/)[Agent Skills](/docs/skills/)
-
-[MCP](/docs/mcp/)
-
-[Guides](/docs/guides/)
-
-[Billing for individuals](/docs/billing/)
-
-[Enterprise billing](/docs/enterprise/getting-started/)
-
-[Onboarding quickstart](/docs/enterprise/getting-started/)
-
-[Subscribe your team](/docs/enterprise/subscribe/)
-
-[Manage subscriptions](/docs/enterprise/subscription-management/)
-
-[Supported regions](/docs/enterprise/supported-regions/)
-
-[Monitor and track](/docs/enterprise/monitor-and-track/)
-
-[View usage (dashboard)](/docs/enterprise/monitor-and-track/dashboard/)
-
-[View per-user activity](/docs/enterprise/monitor-and-track/user-activity/)
-
-[Log user prompts](/docs/enterprise/monitor-and-track/prompt-logging/)
-
-[Settings](/docs/enterprise/settings/)
-
-[Billing](/docs/enterprise/billing/)
-
-[IAM](/docs/enterprise/iam/)
-
-[Concepts](/docs/enterprise/concepts/)
-
-[Troubleshooting](/docs/troubleshooting/)
-
-[Privacy and security](/docs/privacy-and-security/)
-
-1.  [Docs](/docs)
-
-3.  [IDE](/docs)
-
-5.  [Enterprise billing](/docs/enterprise/getting-started)
-
-7.  [Monitor and track](/docs/enterprise/monitor-and-track)
-
-9.  View usage (dashboard)
-
-On this page
-
 # Viewing Kiro usage on the dashboard
 
 Available only for Kiro admins, the Kiro dashboard summarizes useful data about how your subscribers use the Kiro IDE and Kiro CLI.
 
 Kiro generates and displays new metrics on an hourly basis for the most part. The only section that is not updated hourly is the **Active users** widget, which is updated daily according to the coordinated universal time (UTC) clock.
 
-## View the dashboard[](#view-the-dashboard)
+## View the dashboard {#view-the-dashboard}
 
 1.  Sign in to the AWS Management Console.
 2.  Switch to the Kiro console.
@@ -81,13 +17,13 @@ Kiro generates and displays new metrics on an hourly basis for the most part. Th
 -   If you'd like to send user metrics to a daily report with a per-user breakdown of their Kiro usage, see [View per-user activity in Kiro](../user-activity).
 -   For information about specific metrics, see [Dashboard metrics](#dashboard-metrics) or choose the help link at the top-right of the dashboard page.
 
-## Disable the dashboard[](#disable-the-dashboard)
+## Disable the dashboard {#disable-the-dashboard}
 
 You might want to disable the Kiro dashboard if you have concerns about data privacy, page load times, or other potential issues. When you disable the dashboard, the dashboard page (and any links to it) will no longer be available in the Kiro console.
 
 For more information about the dashboard, see [viewing usage metrics (dashboard)](/docs/enterprise/monitor-and-track/dashboard/#dashboard-metrics).
 
-#### To disable the dashboard[](#to-disable-the-dashboard)
+#### To disable the dashboard {#to-disable-the-dashboard}
 
 1.  Sign in to the AWS Management Console.
     
@@ -96,7 +32,7 @@ For more information about the dashboard, see [viewing usage metrics (dashboard)
 3.  Choose **Settings**, and in the **Kiro Settings** section, disable **Kiro usage dashboard**.
     
 
-## Troubleshoot the dashboard[](#troubleshoot-the-dashboard)
+## Troubleshoot the dashboard {#troubleshoot-the-dashboard}
 
 If the Kiro dashboard page is not available, do the following:
 
@@ -112,7 +48,7 @@ If the Kiro dashboard page is not available, do the following:
 -   **Verify your settings**. In the Kiro console, choose **Settings** and make sure that the **Kiro usage dashboard** toggle is enabled.
     
 
-## Dashboard metrics[](#dashboard-metrics)
+## Dashboard metrics {#dashboard-metrics}
 
 The following table describes the metrics shown in the Kiro dashboard.
 
@@ -131,19 +67,3 @@ The following table describes the metrics shown in the Kiro dashboard.
 | **Credits consumed** | Shows total Kiro credits consumed with time-based views (daily, weekly, monthly). Includes breakdowns by:  
 \- **Subscription tier** (Pro, Pro+, Power)  
 \- **Client type** (IDE vs. CLI) |
-
-Page updated: November 26, 2025
-
-[Monitor and track](/docs/enterprise/monitor-and-track/)
-
-[View per-user activity](/docs/enterprise/monitor-and-track/user-activity/)
-
-On this page
-
--   [View the dashboard](#view-the-dashboard)
--   [Disable the dashboard](#disable-the-dashboard)
--   [To disable the dashboard](#to-disable-the-dashboard)
--   [Troubleshoot the dashboard](#troubleshoot-the-dashboard)
--   [Dashboard metrics](#dashboard-metrics)
-
-* * *

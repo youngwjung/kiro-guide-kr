@@ -1,62 +1,10 @@
-IDECLIAutonomous
-
-[Get started](/docs/)
-
-[Editor](/docs/editor/interface/)
-
-[Interface](/docs/editor/interface/)
-
-[Keyboard shortcuts](/docs/editor/keyboard-shortcuts/)
-
-[Codebase indexing](/docs/editor/codebase-indexing/)
-
-[Source control](/docs/editor/source-control/)
-
-[Multi-root workspaces](/docs/editor/multi-root-workspaces/)
-
-[Kiroignore](/docs/editor/kiroignore/)
-
-[Extension registry](/docs/editor/extension-registry/)
-
-[Specs](/docs/specs/)
-
-[Chat](/docs/chat/)
-
-[Powers](/docs/powers/)
-
-[Hooks](/docs/hooks/)
-
-[Steering](/docs/steering/)[Agent Skills](/docs/skills/)
-
-[MCP](/docs/mcp/)
-
-[Guides](/docs/guides/)
-
-[Billing for individuals](/docs/billing/)
-
-[Enterprise billing](/docs/enterprise/getting-started/)
-
-[Troubleshooting](/docs/troubleshooting/)
-
-[Privacy and security](/docs/privacy-and-security/)
-
-1.  [Docs](/docs)
-
-3.  [IDE](/docs)
-
-5.  [Editor](/docs/editor/interface)
-
-7.  Codebase indexing
-
-On this page
-
 # Codebase indexing
 
 Kiro automatically indexes your codebase and documentation to provide intelligent code suggestions, navigation, and context-aware assistance. This guide explains how indexing works and how to manage it.
 
-## When indexing occurs[](#when-indexing-occurs)
+## When indexing occurs {#when-indexing-occurs}
 
-### Automatic indexing[](#automatic-indexing)
+### Automatic indexing {#automatic-indexing}
 
 Kiro performs indexing automatically in these scenarios:
 
@@ -64,17 +12,17 @@ Kiro performs indexing automatically in these scenarios:
 2.  **File Changes**: When new files are created or added to your project, they are automatically indexed
 3.  **External Changes**: When files are modified outside of Kiro (e.g., through git operations), they are re-indexed
 
-### Manual indexing[](#manual-indexing)
+### Manual indexing {#manual-indexing}
 
 You can trigger indexing manually when needed using the Command Palette (`Cmd+Shift+P` on macOS or `Ctrl+Shift+P` on Windows/Linux).
 
-## Available indexing commands[](#available-indexing-commands)
+## Available indexing commands {#available-indexing-commands}
 
 Kiro provides several commands to manage indexing through the Command Palette:
 
 ![Kiro indexing commands in Command Palette](../assets/images/bcca1929.png)
 
-### Codebase indexing[](#codebase-indexing)
+### Codebase indexing {#codebase-indexing}
 
 -   **`Kiro: Codebase Force Re-Index`**: Forces a complete re-indexing of your entire codebase. Use this when:
     
@@ -86,12 +34,12 @@ Kiro provides several commands to manage indexing through the Command Palette:
     -   The index appears severely corrupted
     -   You're experiencing persistent issues with code navigation or suggestions
 
-### Documentation indexing[](#documentation-indexing)
+### Documentation indexing {#documentation-indexing}
 
 -   **`Kiro: Docs Index`**: Initiates indexing of documentation files in your project
 -   **`Kiro: Docs Force Re-Index`**: Forces a complete re-indexing of all documentation files
 
-## Monitoring indexing progress[](#monitoring-indexing-progress)
+## Monitoring indexing progress {#monitoring-indexing-progress}
 
 You can monitor the indexing process through the Kiro Logs panel:
 
@@ -108,7 +56,7 @@ The logs show:
 -   Progress percentage for large codebases
 -   Completion time for indexing operations
 
-## Indexed content[](#indexed-content)
+## Indexed content {#indexed-content}
 
 Kiro indexes various types of content to provide intelligent assistance:
 
@@ -124,22 +72,3 @@ The indexed data enables features like:
 -   Context-aware suggestions
 -   Documentation lookup
 -   Code refactoring assistance
-
-Page updated: November 16, 2025
-
-[Keyboard shortcuts](/docs/editor/keyboard-shortcuts/)
-
-[Source control](/docs/editor/source-control/)
-
-On this page
-
--   [When indexing occurs](#when-indexing-occurs)
--   [Automatic indexing](#automatic-indexing)
--   [Manual indexing](#manual-indexing)
--   [Available indexing commands](#available-indexing-commands)
--   [Codebase indexing](#codebase-indexing)
--   [Documentation indexing](#documentation-indexing)
--   [Monitoring indexing progress](#monitoring-indexing-progress)
--   [Indexed content](#indexed-content)
-
-* * *

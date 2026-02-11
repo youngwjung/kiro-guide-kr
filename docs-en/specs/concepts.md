@@ -1,47 +1,3 @@
-IDECLIAutonomous
-
-[Get started](/docs/)
-
-[Editor](/docs/editor/interface/)
-
-[Specs](/docs/specs/)
-
-[Concepts](/docs/specs/concepts/)
-
-[Correctness](/docs/specs/correctness/)
-
-[Best practices](/docs/specs/best-practices/)
-
-[Chat](/docs/chat/)
-
-[Powers](/docs/powers/)
-
-[Hooks](/docs/hooks/)
-
-[Steering](/docs/steering/)[Agent Skills](/docs/skills/)
-
-[MCP](/docs/mcp/)
-
-[Guides](/docs/guides/)
-
-[Billing for individuals](/docs/billing/)
-
-[Enterprise billing](/docs/enterprise/getting-started/)
-
-[Troubleshooting](/docs/troubleshooting/)
-
-[Privacy and security](/docs/privacy-and-security/)
-
-1.  [Docs](/docs)
-
-3.  [IDE](/docs)
-
-5.  [Specs](/docs/specs)
-
-7.  Concepts
-
-On this page
-
 # Concepts
 
 Specs bridge the gap between conceptual product requirements and technical implementation details, ensuring alignment and reducing development iterations. Kiro generates three key files that form the foundation of each specification:
@@ -66,7 +22,7 @@ design.md
 
 tasks.md
 
-## Workflow[](#workflow)
+## Workflow {#workflow}
 
 The workflow follows a logical progression with decision points between phases, ensuring each step is properly completed before moving to the next.
 
@@ -101,7 +57,7 @@ Edit/Request changes
 
 Implementation
 
-## Requirements[](#requirements)
+## Requirements {#requirements}
 
 The `requirements.md` file is written in the form of user stories with acceptance criteria in EARS notation. The way you wish your PM would give you requirements!
 
@@ -122,7 +78,7 @@ This structured approach offers several benefits:
 
 Kiro helps you transform vague feature requests into these well-structured requirements, making the development process more efficient and reducing misunderstandings between product and engineering teams.
 
-## Design[](#design)
+## Design {#design}
 
 ![Design documentation in Kiro specs](../assets/images/0db5380d.gif)
 
@@ -148,25 +104,10 @@ Unit Testing Strategy
 
 ...
 
-## Implementation plan[](#implementation-plan)
+## Implementation plan {#implementation-plan}
 
 The `tasks.md` file is where you provide a detailed implementation plan with discrete, trackable tasks and sub-tasks. Each task is clearly defined, with a clear description, expected outcome, and any necessary resources or dependencies. Kiro's specs offer a structured approach to implementation plans, making it easier to understand and collaborate on complex systems.
 
 Kiro provides a task execution interface for `tasks.md` files that displays real-time status updates. Tasks are updated as in-progress or completed, allowing you to efficiently track implementation progress and maintain an up-to-date view of your development status.
 
 ![Design documentation in Kiro specs](../assets/images/fa3e3630.gif)
-
-Page updated: November 10, 2025
-
-[Specs](/docs/specs/)
-
-[Correctness](/docs/specs/correctness/)
-
-On this page
-
--   [Workflow](#workflow)
--   [Requirements](#requirements)
--   [Design](#design)
--   [Implementation plan](#implementation-plan)
-
-* * *

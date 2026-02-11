@@ -1,60 +1,8 @@
-IDECLIAutonomous
-
-[Get started](/docs/)
-
-[Editor](/docs/editor/interface/)
-
-[Specs](/docs/specs/)
-
-[Chat](/docs/chat/)
-
-[Powers](/docs/powers/)
-
-[Hooks](/docs/hooks/)
-
-[Steering](/docs/steering/)[Agent Skills](/docs/skills/)
-
-[MCP](/docs/mcp/)
-
-[Guides](/docs/guides/)
-
-[Language support](/docs/guides/languages-and-frameworks/)
-
-[TypeScript and JavaScript](/docs/guides/languages-and-frameworks/typescript-javascript-guide/)
-
-[Python](/docs/guides/languages-and-frameworks/python-guide/)
-
-[Java](/docs/guides/languages-and-frameworks/java-guide/)
-
-[Learn by playing](/docs/guides/learn-by-playing/)
-
-[Migrating from VSCode](/docs/guides/migrating-from-vscode/)
-
-[Billing for individuals](/docs/billing/)
-
-[Enterprise billing](/docs/enterprise/getting-started/)
-
-[Troubleshooting](/docs/troubleshooting/)
-
-[Privacy and security](/docs/privacy-and-security/)
-
-1.  [Docs](/docs)
-
-3.  [IDE](/docs)
-
-5.  [Guides](/docs/guides)
-
-7.  [Language support](/docs/guides/languages-and-frameworks)
-
-9.  Java
-
-On this page
-
 # Java
 
 Kiro provides powerful AI-assisted development capabilities for Java projects, helping you write, debug, and maintain Java code more efficiently.
 
-## Prerequisites[](#prerequisites)
+## Prerequisites {#prerequisites}
 
 Before diving into Java development with Kiro, ensure you have:
 
@@ -62,7 +10,7 @@ Before diving into Java development with Kiro, ensure you have:
 -   **Build Tool**: Maven or Gradle for dependency management and build automation.
 -   **Git**: For version control and collaboration.
 
-## Extensions[](#extensions)
+## Extensions {#extensions}
 
 Kiro supports extensions from Open VSX that can enhance your Java development experience. Here are some helpful extensions you can install:
 
@@ -79,11 +27,11 @@ Kiro supports extensions from Open VSX that can enhance your Java development ex
 
 You can install these extensions in Kiro by using the Extensions panel and searching for the extension names listed above.
 
-## Working with your environment[](#working-with-your-environment)
+## Working with your environment {#working-with-your-environment}
 
 With Kiro, you can leverage the chat capabilities to setup a new project or work on an existing one.
 
-### Project configuration and structure[](#project-configuration-and-structure)
+### Project configuration and structure {#project-configuration-and-structure}
 
 Kiro can help you set up and maintain configuration files for your Java projects, and organize your project following Java best practices.
 
@@ -95,7 +43,7 @@ Example prompts:
 
 `"Create a new Maven project for a Spring Boot application" "Set up a Gradle build file with JUnit 5 and Mockito dependencies" "Configure a multi-module Maven project structure" "Help me install and configure the latest JDK for my operating system" "Set up a Spring Boot project with proper layered architecture" "Create a pom.xml with Spring Security and JPA dependencies"`
 
-### Code analysis and refactoring[](#code-analysis-and-refactoring)
+### Code analysis and refactoring {#code-analysis-and-refactoring}
 
 Kiro can analyze your Java code to identify issues and suggest improvements:
 
@@ -107,7 +55,7 @@ Example prompts:
 
 `"Analyze this method for potential bugs or performance issues" "Refactor this code to use the Builder pattern" "Convert this imperative code to use Java Streams"`
 
-### Debugging assistance[](#debugging-assistance)
+### Debugging assistance {#debugging-assistance}
 
 When you encounter errors in your Java code:
 
@@ -119,7 +67,7 @@ Examples:
 
 `"Explain this NullPointerException in my code" "Help me debug this ConcurrentModificationException" "Analyze this stack trace and suggest a fix"`
 
-## Steering[](#steering)
+## Steering {#steering}
 
 [Steering](/docs/steering) allows you to provide Kiro with project specific context and guidelines. Kiro can generate steering files which you can refine:
 
@@ -129,7 +77,7 @@ Examples:
 
 For Java projects, you can create additional custom steering files to provide more specific guidance:
 
-### Creating custom steering files[](#creating-custom-steering-files)
+### Creating custom steering files {#creating-custom-steering-files}
 
 Use the following instructions to add new steering documents to your project.
 
@@ -142,7 +90,7 @@ Use the following instructions to add new steering documents to your project.
 
 Custom steering files are stored in the `.kiro/steering/` directory and are automatically recognized by Kiro during interactions.
 
-### Project-specific conventions[](#project-specific-conventions)
+### Project-specific conventions {#project-specific-conventions}
 
 Create a `java-conventions.md` steering file to define your team's specific practices and architectural decisions:
 
@@ -152,7 +100,7 @@ markdown
 
 This type of steering provides Kiro with context about your specific architectural decisions and practices, rather than basic code formatting which is better handled by automated tools like Checkstyle or Spotless.
 
-### Framework specific guidelines[](#framework-specific-guidelines)
+### Framework specific guidelines {#framework-specific-guidelines}
 
 For Spring Boot projects, create a `spring-boot-patterns.md` steering file:
 
@@ -162,7 +110,7 @@ markdown
 
 These steering files help Kiro generate code that follows your team's specific conventions and best practices.
 
-## Agent hooks[](#agent-hooks)
+## Agent hooks {#agent-hooks}
 
 Kiro's [agent hooks](/docs/hooks) can automate common Java development tasks. For example, you can create hooks that:
 
@@ -173,11 +121,11 @@ Kiro's [agent hooks](/docs/hooks) can automate common Java development tasks. Fo
 -   Validate Spring Boot configuration files
 -   Format code with Google Java Format or similar tools
 
-## MCP servers[](#mcp-servers)
+## MCP servers {#mcp-servers}
 
 Kiro's support for Model Context Protocol (MCP) servers enhance your Java development experience by providing specialized tools and capabilities. For a complete guide on setting up and using MCP, see the [MCP documentation](/docs/mcp).
 
-#### Maven MCP server[](#maven-mcp-server)
+#### Maven MCP server {#maven-mcp-server}
 
 The Maven MCP server allows you to manage Maven projects directly within Kiro:
 
@@ -195,11 +143,11 @@ Example usage:
 
 `"Run Maven tests for my project" "Add Spring Boot starter dependencies to my pom.xml"`
 
-#### Additional useful MCP servers[](#additional-useful-mcp-servers)
+#### Additional useful MCP servers {#additional-useful-mcp-servers}
 
 Explore more MCP servers in the [AWS MCP Servers](https://awslabs.github.io/mcp/) and [Awesome MCP Servers](https://github.com/punkpeye/awesome-mcp-servers) collection.
 
-## Debugging issues[](#debugging-issues)
+## Debugging issues {#debugging-issues}
 
 When you encounter issues, Kiro can help diagnose and fix them:
 
@@ -213,37 +161,10 @@ When you encounter issues, Kiro can help diagnose and fix them:
     -   Hover on an error or warning, then select `Quick fix` and `Ask Kiro`.
     -   Kiro will automatically add the code to the chat and start debugging.
 
-## Resources[](#resources)
+## Resources {#resources}
 
 -   [Java Documentation](https://docs.oracle.com/en/java/)
 -   [Spring Framework Documentation](https://docs.spring.io/spring-framework/reference/)
 -   [Spring Boot Documentation](https://docs.spring.io/spring-boot/docs/current/reference/html/)
 -   [Maven Documentation](https://maven.apache.org/guides/)
 -   [Gradle Documentation](https://docs.gradle.org/current/userguide/userguide.html)
-
-Page updated: November 16, 2025
-
-[Python](/docs/guides/languages-and-frameworks/python-guide/)
-
-[Learn by playing](/docs/guides/learn-by-playing/)
-
-On this page
-
--   [Prerequisites](#prerequisites)
--   [Extensions](#extensions)
--   [Working with your environment](#working-with-your-environment)
--   [Project configuration and structure](#project-configuration-and-structure)
--   [Code analysis and refactoring](#code-analysis-and-refactoring)
--   [Debugging assistance](#debugging-assistance)
--   [Steering](#steering)
--   [Creating custom steering files](#creating-custom-steering-files)
--   [Project-specific conventions](#project-specific-conventions)
--   [Framework specific guidelines](#framework-specific-guidelines)
--   [Agent hooks](#agent-hooks)
--   [MCP servers](#mcp-servers)
--   [Maven MCP server](#maven-mcp-server)
--   [Additional useful MCP servers](#additional-useful-mcp-servers)
--   [Debugging issues](#debugging-issues)
--   [Resources](#resources)
-
-* * *
