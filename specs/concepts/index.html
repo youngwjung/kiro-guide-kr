@@ -1,0 +1,3777 @@
+
+<!doctype html>
+<html lang="ko" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Kiro.dev 공식 문서 한글 번역">
+      
+      
+      
+        <link rel="canonical" href="https://youngwjung.github.io/kiro-guide-kr/specs/concepts/">
+      
+      
+        <link rel="prev" href="../best-practices/">
+      
+      
+        <link rel="next" href="../correctness/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.1">
+    
+    
+      
+        <title>개념 - Kiro 한글 가이드</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#_1" class="md-skip">
+          콘텐츠로 이동
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="상단/헤더">
+    <a href="../.." title="Kiro 한글 가이드" class="md-header__button md-logo" aria-label="Kiro 한글 가이드" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Kiro 한글 가이드
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              개념
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="다크 모드로 전환"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="다크 모드로 전환" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="라이트 모드로 전환"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="라이트 모드로 전환" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="검색" placeholder="검색" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="검색">
+        
+        <button type="reset" class="md-search__icon md-icon" title="지우기" aria-label="지우기" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            검색 초기화
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/youngwjung/kiro-guide-kr" title="저장소로 이동" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    youngwjung/kiro-guide-kr
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="네비게이션" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Kiro 한글 가이드" class="md-nav__button md-logo" aria-label="Kiro 한글 가이드" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Kiro 한글 가이드
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/youngwjung/kiro-guide-kr" title="저장소로 이동" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    youngwjung/kiro-guide-kr
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../getting-started/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    시작하기
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_1" id="__nav_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    시작하기
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/authentication/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    인증
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/first-project/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    첫 프로젝트
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    설치
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    에디터
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    에디터
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../editor/codebase-indexing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    코드베이스 인덱싱
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../editor/extension-registry/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Extension Registry
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../editor/interface/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    인터페이스
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../editor/keyboard-shortcuts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    키보드 단축키
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../editor/kiroignore/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kiroignore
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../editor/multi-root-workspaces/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multi Root Workspaces
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../editor/source-control/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    소스 컨트롤
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    사양(Specs)
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    사양(Specs)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../best-practices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    모범 사례
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    개념
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../correctness/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Correctness
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../chat/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    채팅
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    채팅
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chat/autopilot/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    오토파일럿
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chat/checkpoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    체크포인트
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chat/dev-servers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dev Servers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chat/diagnostics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Diagnostics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chat/model-selection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    모델 선택
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chat/notifications/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Notifications
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chat/slash-commands/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    슬래시 명령어
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chat/subagents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    서브에이전트
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chat/summarization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Summarization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chat/terminal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Terminal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chat/vibe/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vibe
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../chat/webtools/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Webtools
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../powers/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    파워(Powers)
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    파워(Powers)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../powers/create/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Create
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../powers/installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    설치
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../hooks/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    훅(Hooks)
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_6" id="__nav_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    훅(Hooks)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hooks/actions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    액션
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hooks/best-practices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    모범 사례
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hooks/examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    예시
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hooks/management/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hooks/troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    문제 해결
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hooks/types/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    타입
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../mcp/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MCP
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_7" id="__nav_7_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    MCP
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mcp/configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mcp/security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    보안
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mcp/servers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    서버
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../mcp/usage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    사용법
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../guides/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    가이드
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_8" id="__nav_8_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    가이드
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/migrating-from-vscode/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VS Code에서 마이그레이션
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../guides/languages-and-frameworks/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    언어 및 프레임워크
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_8_3" id="__nav_8_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    언어 및 프레임워크
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/languages-and-frameworks/java-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Java
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/languages-and-frameworks/python-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/languages-and-frameworks/typescript-javascript-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    TypeScript & JavaScript
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_4" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../guides/learn-by-playing/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Learn by Playing
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_8_4" id="__nav_8_4_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Learn by Playing
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/learn-by-playing/00-setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    환경 설정
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/learn-by-playing/01-improve-the-homepage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    홈페이지 개선
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/learn-by-playing/02-physics-bug/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    물리 버그 수정
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/learn-by-playing/03-interactions-bug/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    상호작용 버그 수정
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/learn-by-playing/04-dry-code-refactor/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DRY 리팩토링
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/learn-by-playing/05-using-specs-for-complex-work/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    사양 사용하기
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/learn-by-playing/06-managing-assets-with-agent-hooks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    훅으로 자산 관리
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/learn-by-playing/07-extending-kiro-with-mcp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MCP로 확장
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guides/learn-by-playing/99-conclusion/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    결론
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../billing/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    결제
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_9" id="__nav_9_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    결제
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../billing/cancelling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cancelling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../billing/contact-support/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contact Support
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../billing/deleting-account/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deleting Account
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../billing/downgrading/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Downgrading
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../billing/managing-taxes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Managing Taxes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../billing/managing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    관리
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../billing/overages/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overages
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../billing/proactive-usage-notifications/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Proactive Usage Notifications
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../billing/related-questions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Related Questions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../billing/upgrading/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Upgrading
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    엔터프라이즈
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    엔터프라이즈
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../enterprise/billing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Billing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../enterprise/concepts/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    개념
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../enterprise/getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../enterprise/iam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    IAM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../enterprise/settings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    설정
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../enterprise/subscribe/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Subscribe
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../enterprise/subscription-management/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Subscription Management
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../enterprise/supported-regions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Supported Regions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10_9" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../enterprise/monitor-and-track/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Monitor And Track
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_10_9" id="__nav_10_9_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_10_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Monitor And Track
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../enterprise/monitor-and-track/dashboard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dashboard
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../enterprise/monitor-and-track/prompt-logging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prompt Logging
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../enterprise/monitor-and-track/user-activity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    User Activity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../privacy-and-security/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    프라이버시 및 보안
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_11" id="__nav_11_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    프라이버시 및 보안
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../privacy-and-security/code-references/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Code References
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../privacy-and-security/compliance-validation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Compliance Validation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../privacy-and-security/data-protection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    데이터 보호
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../privacy-and-security/firewalls/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Firewalls
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../privacy-and-security/infrastructure-security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    인프라 보안
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../privacy-and-security/vpc-endpoints/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vpc Endpoints
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../skills/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Skills
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../steering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Steering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    문제 해결
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="목차">
+  
+  
+  
+    
+  
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="_1">개념<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
+<p>사양(Spec)은 개념적 제품 요구 사항과 기술 구현 세부 사항 간의 격차를 해소하여 정렬을 보장하고 개발 반복을 줄입니다. Kiro는 각 사양의 기초를 형성하는 세 가지 핵심 파일을 생성합니다:</p>
+<ul>
+<li><strong>requirements.md</strong> - 구조화된 EARS 표기법으로 사용자 스토리 및 수용 기준을 캡처합니다</li>
+<li><strong>design.md</strong> - 기술 아키텍처, 시퀀스 다이어그램 및 구현 고려 사항을 문서화합니다</li>
+<li><strong>tasks.md</strong> - 개별적이고 추적 가능한 작업이 포함된 상세한 구현 계획을 제공합니다</li>
+</ul>
+<h1 id="mermaid-d742ovfont-familyinheritfont-size14pxfillccckeyframes-edge-animation-framefromstroke-dashoffset0keyframes-dashtostroke-dashoffset0mermaid-d742ov-edge-animation-slowstroke-dasharray95importantstroke-dashoffset900animationdash-50s-linear-infinitestroke-linecaproundmermaid-d742ov-edge-animation-faststroke-dasharray95importantstroke-dashoffset900animationdash-20s-linear-infinitestroke-linecaproundmermaid-d742ov-error-iconfilla44141mermaid-d742ov-error-textfilldddstrokedddmermaid-d742ov-edge-thickness-normalstroke-width1pxmermaid-d742ov-edge-thickness-thickstroke-width35pxmermaid-d742ov-edge-pattern-solidstroke-dasharray0mermaid-d742ov-edge-thickness-invisiblestroke-width0fillnonemermaid-d742ov-edge-pattern-dashedstroke-dasharray3mermaid-d742ov-edge-pattern-dottedstroke-dasharray2mermaid-d742ov-markerfill52525bstroke52525bmermaid-d742ov-markercrossstroke52525bmermaid-d742ov-svgfont-familyinheritfont-size14pxmermaid-d742ov-pmargin0mermaid-d742ov-labelfont-familyinheritcolorfafafamermaid-d742ov-cluster-label-textfillf9fffemermaid-d742ov-cluster-label-spancolorf9fffemermaid-d742ov-cluster-label-span-pbackground-colortransparentmermaid-d742ov-label-textmermaid-d742ov-spanfillfafafacolorfafafamermaid-d742ov-node-rectmermaid-d742ov-node-circlemermaid-d742ov-node-ellipsemermaid-d742ov-node-polygonmermaid-d742ov-node-pathfill18181bstrokecccstroke-width1pxmermaid-d742ov-rough-node-label-textmermaid-d742ov-node-label-textmermaid-d742ov-image-shape-labelmermaid-d742ov-icon-shape-labeltext-anchormiddlemermaid-d742ov-node-katex-pathfill000stroke000stroke-width1pxmermaid-d742ov-rough-node-labelmermaid-d742ov-node-labelmermaid-d742ov-image-shape-labelmermaid-d742ov-icon-shape-labeltext-aligncentermermaid-d742ov-nodeclickablecursorpointermermaid-d742ov-root-anchor-pathfill52525bimportantstroke-width0stroke52525bmermaid-d742ov-arrowheadpathfilllightgreymermaid-d742ov-edgepath-pathstroke52525bstroke-width20pxmermaid-d742ov-flowchart-linkstroke52525bfillnonemermaid-d742ov-edgelabelbackground-color09090btext-aligncentermermaid-d742ov-edgelabel-pbackground-color09090bmermaid-d742ov-edgelabel-rectopacity05background-color09090bfill09090bmermaid-d742ov-labelbkgbackground-colorrgba9-9-11-05mermaid-d742ov-cluster-rectfill18181bstrokergba255-255-255-025stroke-width1pxmermaid-d742ov-cluster-textfillf9fffemermaid-d742ov-cluster-spancolorf9fffemermaid-d742ov-divmermaidtooltippositionabsolutetext-aligncentermax-width200pxpadding2pxfont-familyinheritfont-size12pxbackground09090bborder1px-solid-rgba255-255-255-025border-radius2pxpointer-eventsnonez-index100mermaid-d742ov-flowcharttitletexttext-anchormiddlefont-size18pxfillcccmermaid-d742ov-recttextfillnonestroke-width0mermaid-d742ov-icon-shapemermaid-d742ov-image-shapebackground-color09090btext-aligncentermermaid-d742ov-icon-shape-pmermaid-d742ov-image-shape-pbackground-color09090bpadding2pxmermaid-d742ov-icon-shape-rectmermaid-d742ov-image-shape-rectopacity05background-color09090bfill09090bmermaid-d742ov-label-icondisplayinline-blockheight1emoverflowvisiblevertical-align-0125emmermaid-d742ov-node-label-icon-pathfillcurrentcolorstrokerevertstroke-widthrevertmermaid-d742ov-root-mermaid-font-familytrebuchet-msverdanaarialsans-serif">mermaid-d742ov{font-family:inherit;font-size:14px;fill:#ccc;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#mermaid-d742ov .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#mermaid-d742ov .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#mermaid-d742ov .error-icon{fill:#a44141;}#mermaid-d742ov .error-text{fill:#ddd;stroke:#ddd;}#mermaid-d742ov .edge-thickness-normal{stroke-width:1px;}#mermaid-d742ov .edge-thickness-thick{stroke-width:3.5px;}#mermaid-d742ov .edge-pattern-solid{stroke-dasharray:0;}#mermaid-d742ov .edge-thickness-invisible{stroke-width:0;fill:none;}#mermaid-d742ov .edge-pattern-dashed{stroke-dasharray:3;}#mermaid-d742ov .edge-pattern-dotted{stroke-dasharray:2;}#mermaid-d742ov .marker{fill:#52525b;stroke:#52525b;}#mermaid-d742ov .marker.cross{stroke:#52525b;}#mermaid-d742ov svg{font-family:inherit;font-size:14px;}#mermaid-d742ov p{margin:0;}#mermaid-d742ov .label{font-family:inherit;color:#fafafa;}#mermaid-d742ov .cluster-label text{fill:#F9FFFE;}#mermaid-d742ov .cluster-label span{color:#F9FFFE;}#mermaid-d742ov .cluster-label span p{background-color:transparent;}#mermaid-d742ov .label text,#mermaid-d742ov span{fill:#fafafa;color:#fafafa;}#mermaid-d742ov .node rect,#mermaid-d742ov .node circle,#mermaid-d742ov .node ellipse,#mermaid-d742ov .node polygon,#mermaid-d742ov .node path{fill:#18181b;stroke:#ccc;stroke-width:1px;}#mermaid-d742ov .rough-node .label text,#mermaid-d742ov .node .label text,#mermaid-d742ov .image-shape .label,#mermaid-d742ov .icon-shape .label{text-anchor:middle;}#mermaid-d742ov .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#mermaid-d742ov .rough-node .label,#mermaid-d742ov .node .label,#mermaid-d742ov .image-shape .label,#mermaid-d742ov .icon-shape .label{text-align:center;}#mermaid-d742ov .node.clickable{cursor:pointer;}#mermaid-d742ov .root .anchor path{fill:#52525b!important;stroke-width:0;stroke:#52525b;}#mermaid-d742ov .arrowheadPath{fill:lightgrey;}#mermaid-d742ov .edgePath .path{stroke:#52525b;stroke-width:2.0px;}#mermaid-d742ov .flowchart-link{stroke:#52525b;fill:none;}#mermaid-d742ov .edgeLabel{background-color:#09090b;text-align:center;}#mermaid-d742ov .edgeLabel p{background-color:#09090b;}#mermaid-d742ov .edgeLabel rect{opacity:0.5;background-color:#09090b;fill:#09090b;}#mermaid-d742ov .labelBkg{background-color:rgba(9, 9, 11, 0.5);}#mermaid-d742ov .cluster rect{fill:#18181b;stroke:rgba(255, 255, 255, 0.25);stroke-width:1px;}#mermaid-d742ov .cluster text{fill:#F9FFFE;}#mermaid-d742ov .cluster span{color:#F9FFFE;}#mermaid-d742ov div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:inherit;font-size:12px;background:#09090b;border:1px solid rgba(255, 255, 255, 0.25);border-radius:2px;pointer-events:none;z-index:100;}#mermaid-d742ov .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#ccc;}#mermaid-d742ov rect.text{fill:none;stroke-width:0;}#mermaid-d742ov .icon-shape,#mermaid-d742ov .image-shape{background-color:#09090b;text-align:center;}#mermaid-d742ov .icon-shape p,#mermaid-d742ov .image-shape p{background-color:#09090b;padding:2px;}#mermaid-d742ov .icon-shape rect,#mermaid-d742ov .image-shape rect{opacity:0.5;background-color:#09090b;fill:#09090b;}#mermaid-d742ov .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#mermaid-d742ov .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#mermaid-d742ov :root{--mermaid-font-family:"trebuchet ms",verdana,arial,sans-serif;}<a class="headerlink" href="#mermaid-d742ovfont-familyinheritfont-size14pxfillccckeyframes-edge-animation-framefromstroke-dashoffset0keyframes-dashtostroke-dashoffset0mermaid-d742ov-edge-animation-slowstroke-dasharray95importantstroke-dashoffset900animationdash-50s-linear-infinitestroke-linecaproundmermaid-d742ov-edge-animation-faststroke-dasharray95importantstroke-dashoffset900animationdash-20s-linear-infinitestroke-linecaproundmermaid-d742ov-error-iconfilla44141mermaid-d742ov-error-textfilldddstrokedddmermaid-d742ov-edge-thickness-normalstroke-width1pxmermaid-d742ov-edge-thickness-thickstroke-width35pxmermaid-d742ov-edge-pattern-solidstroke-dasharray0mermaid-d742ov-edge-thickness-invisiblestroke-width0fillnonemermaid-d742ov-edge-pattern-dashedstroke-dasharray3mermaid-d742ov-edge-pattern-dottedstroke-dasharray2mermaid-d742ov-markerfill52525bstroke52525bmermaid-d742ov-markercrossstroke52525bmermaid-d742ov-svgfont-familyinheritfont-size14pxmermaid-d742ov-pmargin0mermaid-d742ov-labelfont-familyinheritcolorfafafamermaid-d742ov-cluster-label-textfillf9fffemermaid-d742ov-cluster-label-spancolorf9fffemermaid-d742ov-cluster-label-span-pbackground-colortransparentmermaid-d742ov-label-textmermaid-d742ov-spanfillfafafacolorfafafamermaid-d742ov-node-rectmermaid-d742ov-node-circlemermaid-d742ov-node-ellipsemermaid-d742ov-node-polygonmermaid-d742ov-node-pathfill18181bstrokecccstroke-width1pxmermaid-d742ov-rough-node-label-textmermaid-d742ov-node-label-textmermaid-d742ov-image-shape-labelmermaid-d742ov-icon-shape-labeltext-anchormiddlemermaid-d742ov-node-katex-pathfill000stroke000stroke-width1pxmermaid-d742ov-rough-node-labelmermaid-d742ov-node-labelmermaid-d742ov-image-shape-labelmermaid-d742ov-icon-shape-labeltext-aligncentermermaid-d742ov-nodeclickablecursorpointermermaid-d742ov-root-anchor-pathfill52525bimportantstroke-width0stroke52525bmermaid-d742ov-arrowheadpathfilllightgreymermaid-d742ov-edgepath-pathstroke52525bstroke-width20pxmermaid-d742ov-flowchart-linkstroke52525bfillnonemermaid-d742ov-edgelabelbackground-color09090btext-aligncentermermaid-d742ov-edgelabel-pbackground-color09090bmermaid-d742ov-edgelabel-rectopacity05background-color09090bfill09090bmermaid-d742ov-labelbkgbackground-colorrgba9-9-11-05mermaid-d742ov-cluster-rectfill18181bstrokergba255-255-255-025stroke-width1pxmermaid-d742ov-cluster-textfillf9fffemermaid-d742ov-cluster-spancolorf9fffemermaid-d742ov-divmermaidtooltippositionabsolutetext-aligncentermax-width200pxpadding2pxfont-familyinheritfont-size12pxbackground09090bborder1px-solid-rgba255-255-255-025border-radius2pxpointer-eventsnonez-index100mermaid-d742ov-flowcharttitletexttext-anchormiddlefont-size18pxfillcccmermaid-d742ov-recttextfillnonestroke-width0mermaid-d742ov-icon-shapemermaid-d742ov-image-shapebackground-color09090btext-aligncentermermaid-d742ov-icon-shape-pmermaid-d742ov-image-shape-pbackground-color09090bpadding2pxmermaid-d742ov-icon-shape-rectmermaid-d742ov-image-shape-rectopacity05background-color09090bfill09090bmermaid-d742ov-label-icondisplayinline-blockheight1emoverflowvisiblevertical-align-0125emmermaid-d742ov-node-label-icon-pathfillcurrentcolorstrokerevertstroke-widthrevertmermaid-d742ov-root-mermaid-font-familytrebuchet-msverdanaarialsans-serif" title="Permanent link">&para;</a></h1>
+<p>기능 'foo'에 대한 아이디어</p>
+<p>채팅에서 사양 세션 열기</p>
+<p>사양 창에서 '+' 클릭</p>
+<p>.kiro/specs/foo</p>
+<p>requirements.md</p>
+<p>design.md</p>
+<p>tasks.md</p>
+<h2 id="workflow">워크플로우<a class="headerlink" href="#workflow" title="Permanent link">&para;</a></h2>
+<p>워크플로우는 단계 간 의사 결정 지점과 함께 논리적 진행을 따르며 다음 단계로 이동하기 전에 각 단계가 제대로 완료되었는지 확인합니다.</p>
+<ul>
+<li><strong>요구 사항 단계(Requirements Phase)</strong> (가장 왼쪽 섹션): 구조화된 EARS 표기법으로 사용자 스토리 및 수용 기준을 정의합니다</li>
+<li><strong>설계 단계(Design Phase)</strong> (두 번째 섹션): 기술 아키텍처, 시퀀스 다이어그램 및 구현 고려 사항을 문서화합니다</li>
+<li><strong>구현 계획(Implementation Planning)</strong> (세 번째 섹션): 명확한 설명과 결과가 있는 개별적이고 추적 가능한 작업으로 작업을 분해합니다</li>
+<li><strong>실행 단계(Execution Phase)</strong> (가장 오른쪽 섹션): 작업이 완료되면 진행 상황을 추적하고 필요에 따라 사양을 업데이트하고 개선할 수 있습니다</li>
+</ul>
+<h1 id="mermaid-uzbgbdfont-familyinheritfont-size14pxfillccckeyframes-edge-animation-framefromstroke-dashoffset0keyframes-dashtostroke-dashoffset0mermaid-uzbgbd-edge-animation-slowstroke-dasharray95importantstroke-dashoffset900animationdash-50s-linear-infinitestroke-linecaproundmermaid-uzbgbd-edge-animation-faststroke-dasharray95importantstroke-dashoffset900animationdash-20s-linear-infinitestroke-linecaproundmermaid-uzbgbd-error-iconfilla44141mermaid-uzbgbd-error-textfilldddstrokedddmermaid-uzbgbd-edge-thickness-normalstroke-width1pxmermaid-uzbgbd-edge-thickness-thickstroke-width35pxmermaid-uzbgbd-edge-pattern-solidstroke-dasharray0mermaid-uzbgbd-edge-thickness-invisiblestroke-width0fillnonemermaid-uzbgbd-edge-pattern-dashedstroke-dasharray3mermaid-uzbgbd-edge-pattern-dottedstroke-dasharray2mermaid-uzbgbd-markerfill52525bstroke52525bmermaid-uzbgbd-markercrossstroke52525bmermaid-uzbgbd-svgfont-familyinheritfont-size14pxmermaid-uzbgbd-pmargin0mermaid-uzbgbd-labelfont-familyinheritcolorfafafamermaid-uzbgbd-cluster-label-textfillf9fffemermaid-uzbgbd-cluster-label-spancolorf9fffemermaid-uzbgbd-cluster-label-span-pbackground-colortransparentmermaid-uzbgbd-label-textmermaid-uzbgbd-spanfillfafafacolorfafafamermaid-uzbgbd-node-rectmermaid-uzbgbd-node-circlemermaid-uzbgbd-node-ellipsemermaid-uzbgbd-node-polygonmermaid-uzbgbd-node-pathfill18181bstrokecccstroke-width1pxmermaid-uzbgbd-rough-node-label-textmermaid-uzbgbd-node-label-textmermaid-uzbgbd-image-shape-labelmermaid-uzbgbd-icon-shape-labeltext-anchormiddlemermaid-uzbgbd-node-katex-pathfill000stroke000stroke-width1pxmermaid-uzbgbd-rough-node-labelmermaid-uzbgbd-node-labelmermaid-uzbgbd-image-shape-labelmermaid-uzbgbd-icon-shape-labeltext-aligncentermermaid-uzbgbd-nodeclickablecursorpointermermaid-uzbgbd-root-anchor-pathfill52525bimportantstroke-width0stroke52525bmermaid-uzbgbd-arrowheadpathfilllightgreymermaid-uzbgbd-edgepath-pathstroke52525bstroke-width20pxmermaid-uzbgbd-flowchart-linkstroke52525bfillnonemermaid-uzbgbd-edgelabelbackground-color09090btext-aligncentermermaid-uzbgbd-edgelabel-pbackground-color09090bmermaid-uzbgbd-edgelabel-rectopacity05background-color09090bfill09090bmermaid-uzbgbd-labelbkgbackground-colorrgba9-9-11-05mermaid-uzbgbd-cluster-rectfill18181bstrokergba255-255-255-025stroke-width1pxmermaid-uzbgbd-cluster-textfillf9fffemermaid-uzbgbd-cluster-spancolorf9fffemermaid-uzbgbd-divmermaidtooltippositionabsolutetext-aligncentermax-width200pxpadding2pxfont-familyinheritfont-size12pxbackground09090bborder1px-solid-rgba255-255-255-025border-radius2pxpointer-eventsnonez-index100mermaid-uzbgbd-flowcharttitletexttext-anchormiddlefont-size18pxfillcccmermaid-uzbgbd-recttextfillnonestroke-width0mermaid-uzbgbd-icon-shapemermaid-uzbgbd-image-shapebackground-color09090btext-aligncentermermaid-uzbgbd-icon-shape-pmermaid-uzbgbd-image-shape-pbackground-color09090bpadding2pxmermaid-uzbgbd-icon-shape-rectmermaid-uzbgbd-image-shape-rectopacity05background-color09090bfill09090bmermaid-uzbgbd-label-icondisplayinline-blockheight1emoverflowvisiblevertical-align-0125emmermaid-uzbgbd-node-label-icon-pathfillcurrentcolorstrokerevertstroke-widthrevertmermaid-uzbgbd-root-mermaid-font-familytrebuchet-msverdanaarialsans-serif">mermaid-uzbgbd{font-family:inherit;font-size:14px;fill:#ccc;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#mermaid-uzbgbd .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#mermaid-uzbgbd .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#mermaid-uzbgbd .error-icon{fill:#a44141;}#mermaid-uzbgbd .error-text{fill:#ddd;stroke:#ddd;}#mermaid-uzbgbd .edge-thickness-normal{stroke-width:1px;}#mermaid-uzbgbd .edge-thickness-thick{stroke-width:3.5px;}#mermaid-uzbgbd .edge-pattern-solid{stroke-dasharray:0;}#mermaid-uzbgbd .edge-thickness-invisible{stroke-width:0;fill:none;}#mermaid-uzbgbd .edge-pattern-dashed{stroke-dasharray:3;}#mermaid-uzbgbd .edge-pattern-dotted{stroke-dasharray:2;}#mermaid-uzbgbd .marker{fill:#52525b;stroke:#52525b;}#mermaid-uzbgbd .marker.cross{stroke:#52525b;}#mermaid-uzbgbd svg{font-family:inherit;font-size:14px;}#mermaid-uzbgbd p{margin:0;}#mermaid-uzbgbd .label{font-family:inherit;color:#fafafa;}#mermaid-uzbgbd .cluster-label text{fill:#F9FFFE;}#mermaid-uzbgbd .cluster-label span{color:#F9FFFE;}#mermaid-uzbgbd .cluster-label span p{background-color:transparent;}#mermaid-uzbgbd .label text,#mermaid-uzbgbd span{fill:#fafafa;color:#fafafa;}#mermaid-uzbgbd .node rect,#mermaid-uzbgbd .node circle,#mermaid-uzbgbd .node ellipse,#mermaid-uzbgbd .node polygon,#mermaid-uzbgbd .node path{fill:#18181b;stroke:#ccc;stroke-width:1px;}#mermaid-uzbgbd .rough-node .label text,#mermaid-uzbgbd .node .label text,#mermaid-uzbgbd .image-shape .label,#mermaid-uzbgbd .icon-shape .label{text-anchor:middle;}#mermaid-uzbgbd .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#mermaid-uzbgbd .rough-node .label,#mermaid-uzbgbd .node .label,#mermaid-uzbgbd .image-shape .label,#mermaid-uzbgbd .icon-shape .label{text-align:center;}#mermaid-uzbgbd .node.clickable{cursor:pointer;}#mermaid-uzbgbd .root .anchor path{fill:#52525b!important;stroke-width:0;stroke:#52525b;}#mermaid-uzbgbd .arrowheadPath{fill:lightgrey;}#mermaid-uzbgbd .edgePath .path{stroke:#52525b;stroke-width:2.0px;}#mermaid-uzbgbd .flowchart-link{stroke:#52525b;fill:none;}#mermaid-uzbgbd .edgeLabel{background-color:#09090b;text-align:center;}#mermaid-uzbgbd .edgeLabel p{background-color:#09090b;}#mermaid-uzbgbd .edgeLabel rect{opacity:0.5;background-color:#09090b;fill:#09090b;}#mermaid-uzbgbd .labelBkg{background-color:rgba(9, 9, 11, 0.5);}#mermaid-uzbgbd .cluster rect{fill:#18181b;stroke:rgba(255, 255, 255, 0.25);stroke-width:1px;}#mermaid-uzbgbd .cluster text{fill:#F9FFFE;}#mermaid-uzbgbd .cluster span{color:#F9FFFE;}#mermaid-uzbgbd div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:inherit;font-size:12px;background:#09090b;border:1px solid rgba(255, 255, 255, 0.25);border-radius:2px;pointer-events:none;z-index:100;}#mermaid-uzbgbd .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#ccc;}#mermaid-uzbgbd rect.text{fill:none;stroke-width:0;}#mermaid-uzbgbd .icon-shape,#mermaid-uzbgbd .image-shape{background-color:#09090b;text-align:center;}#mermaid-uzbgbd .icon-shape p,#mermaid-uzbgbd .image-shape p{background-color:#09090b;padding:2px;}#mermaid-uzbgbd .icon-shape rect,#mermaid-uzbgbd .image-shape rect{opacity:0.5;background-color:#09090b;fill:#09090b;}#mermaid-uzbgbd .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#mermaid-uzbgbd .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#mermaid-uzbgbd :root{--mermaid-font-family:"trebuchet ms",verdana,arial,sans-serif;}<a class="headerlink" href="#mermaid-uzbgbdfont-familyinheritfont-size14pxfillccckeyframes-edge-animation-framefromstroke-dashoffset0keyframes-dashtostroke-dashoffset0mermaid-uzbgbd-edge-animation-slowstroke-dasharray95importantstroke-dashoffset900animationdash-50s-linear-infinitestroke-linecaproundmermaid-uzbgbd-edge-animation-faststroke-dasharray95importantstroke-dashoffset900animationdash-20s-linear-infinitestroke-linecaproundmermaid-uzbgbd-error-iconfilla44141mermaid-uzbgbd-error-textfilldddstrokedddmermaid-uzbgbd-edge-thickness-normalstroke-width1pxmermaid-uzbgbd-edge-thickness-thickstroke-width35pxmermaid-uzbgbd-edge-pattern-solidstroke-dasharray0mermaid-uzbgbd-edge-thickness-invisiblestroke-width0fillnonemermaid-uzbgbd-edge-pattern-dashedstroke-dasharray3mermaid-uzbgbd-edge-pattern-dottedstroke-dasharray2mermaid-uzbgbd-markerfill52525bstroke52525bmermaid-uzbgbd-markercrossstroke52525bmermaid-uzbgbd-svgfont-familyinheritfont-size14pxmermaid-uzbgbd-pmargin0mermaid-uzbgbd-labelfont-familyinheritcolorfafafamermaid-uzbgbd-cluster-label-textfillf9fffemermaid-uzbgbd-cluster-label-spancolorf9fffemermaid-uzbgbd-cluster-label-span-pbackground-colortransparentmermaid-uzbgbd-label-textmermaid-uzbgbd-spanfillfafafacolorfafafamermaid-uzbgbd-node-rectmermaid-uzbgbd-node-circlemermaid-uzbgbd-node-ellipsemermaid-uzbgbd-node-polygonmermaid-uzbgbd-node-pathfill18181bstrokecccstroke-width1pxmermaid-uzbgbd-rough-node-label-textmermaid-uzbgbd-node-label-textmermaid-uzbgbd-image-shape-labelmermaid-uzbgbd-icon-shape-labeltext-anchormiddlemermaid-uzbgbd-node-katex-pathfill000stroke000stroke-width1pxmermaid-uzbgbd-rough-node-labelmermaid-uzbgbd-node-labelmermaid-uzbgbd-image-shape-labelmermaid-uzbgbd-icon-shape-labeltext-aligncentermermaid-uzbgbd-nodeclickablecursorpointermermaid-uzbgbd-root-anchor-pathfill52525bimportantstroke-width0stroke52525bmermaid-uzbgbd-arrowheadpathfilllightgreymermaid-uzbgbd-edgepath-pathstroke52525bstroke-width20pxmermaid-uzbgbd-flowchart-linkstroke52525bfillnonemermaid-uzbgbd-edgelabelbackground-color09090btext-aligncentermermaid-uzbgbd-edgelabel-pbackground-color09090bmermaid-uzbgbd-edgelabel-rectopacity05background-color09090bfill09090bmermaid-uzbgbd-labelbkgbackground-colorrgba9-9-11-05mermaid-uzbgbd-cluster-rectfill18181bstrokergba255-255-255-025stroke-width1pxmermaid-uzbgbd-cluster-textfillf9fffemermaid-uzbgbd-cluster-spancolorf9fffemermaid-uzbgbd-divmermaidtooltippositionabsolutetext-aligncentermax-width200pxpadding2pxfont-familyinheritfont-size12pxbackground09090bborder1px-solid-rgba255-255-255-025border-radius2pxpointer-eventsnonez-index100mermaid-uzbgbd-flowcharttitletexttext-anchormiddlefont-size18pxfillcccmermaid-uzbgbd-recttextfillnonestroke-width0mermaid-uzbgbd-icon-shapemermaid-uzbgbd-image-shapebackground-color09090btext-aligncentermermaid-uzbgbd-icon-shape-pmermaid-uzbgbd-image-shape-pbackground-color09090bpadding2pxmermaid-uzbgbd-icon-shape-rectmermaid-uzbgbd-image-shape-rectopacity05background-color09090bfill09090bmermaid-uzbgbd-label-icondisplayinline-blockheight1emoverflowvisiblevertical-align-0125emmermaid-uzbgbd-node-label-icon-pathfillcurrentcolorstrokerevertstroke-widthrevertmermaid-uzbgbd-root-mermaid-font-familytrebuchet-msverdanaarialsans-serif" title="Permanent link">&para;</a></h1>
+<p>아니오</p>
+<p>예</p>
+<p>아니오</p>
+<p>예</p>
+<p>사양 시작</p>
+<p>requirements.md</p>
+<p>만족하시나요?</p>
+<p>편집/변경 요청</p>
+<p>design.md</p>
+<p>만족하시나요?</p>
+<p>편집/변경 요청</p>
+<p>구현</p>
+<h2 id="requirements">요구 사항(Requirements)<a class="headerlink" href="#requirements" title="Permanent link">&para;</a></h2>
+<p><code>requirements.md</code> 파일은 EARS 표기법의 수용 기준이 포함된 사용자 스토리 형식으로 작성됩니다. PM이 요구 사항을 제공하기를 원하는 방식입니다!</p>
+<p>EARS(Easy Approach to Requirements Syntax) 표기법은 명확하고 테스트 가능한 요구 사항을 작성하기 위한 구조화된 형식을 제공합니다. 사양의 requirements.md 파일에서 각 요구 사항은 다음 패턴을 따릅니다:</p>
+<p><code>WHEN [조건/이벤트] THE SYSTEM SHALL [예상 동작]</code></p>
+<p>예를 들어:</p>
+<p><code>WHEN 사용자가 유효하지 않은 데이터로 양식을 제출할 때 THE SYSTEM SHALL 관련 필드 옆에 유효성 검사 오류를 표시합니다</code></p>
+<p>이 구조화된 접근 방식은 여러 가지 이점을 제공합니다:</p>
+<ul>
+<li><strong>명확성</strong>: 요구 사항이 명확하고 이해하기 쉽습니다</li>
+<li><strong>테스트 가능성</strong>: 각 요구 사항을 테스트 케이스로 직접 변환할 수 있습니다</li>
+<li><strong>추적 가능성</strong>: 개별 요구 사항을 구현 전반에 걸쳐 추적할 수 있습니다</li>
+<li><strong>완전성</strong>: 형식이 모든 조건과 동작을 생각하도록 권장합니다</li>
+</ul>
+<p>Kiro는 모호한 기능 요청을 이러한 잘 구조화된 요구 사항으로 변환하는 데 도움을 주어 개발 프로세스를 더 효율적으로 만들고 제품 팀과 엔지니어링 팀 간의 오해를 줄입니다.</p>
+<h2 id="design">설계(Design)<a class="headerlink" href="#design" title="Permanent link">&para;</a></h2>
+<p><img alt="Design documentation in Kiro specs" src="../assets/images/0db5380d.gif" /></p>
+<p><code>design.md</code> 파일은 기술 아키텍처, 시퀀스 다이어그램 및 구현 고려 사항을 문서화하는 곳입니다. 구성 요소와 그 상호 작용을 포함하여 시스템이 어떻게 작동할지에 대한 전체 그림을 캡처하기에 좋은 장소입니다.</p>
+<p>Kiro의 사양은 설계 문서화에 대한 구조화된 접근 방식을 제공하여 복잡한 시스템을 더 쉽게 이해하고 협업할 수 있도록 합니다. design.md 파일은 구성 요소와 그 상호 작용을 포함하여 시스템이 어떻게 작동할지에 대한 전체 그림을 캡처하기에 좋은 장소입니다.</p>
+<h1 id="mermaid-1jf796font-familyinheritfont-size14pxfillccckeyframes-edge-animation-framefromstroke-dashoffset0keyframes-dashtostroke-dashoffset0mermaid-1jf796-edge-animation-slowstroke-dasharray95importantstroke-dashoffset900animationdash-50s-linear-infinitestroke-linecaproundmermaid-1jf796-edge-animation-faststroke-dasharray95importantstroke-dashoffset900animationdash-20s-linear-infinitestroke-linecaproundmermaid-1jf796-error-iconfilla44141mermaid-1jf796-error-textfilldddstrokedddmermaid-1jf796-edge-thickness-normalstroke-width1pxmermaid-1jf796-edge-thickness-thickstroke-width35pxmermaid-1jf796-edge-pattern-solidstroke-dasharray0mermaid-1jf796-edge-thickness-invisiblestroke-width0fillnonemermaid-1jf796-edge-pattern-dashedstroke-dasharray3mermaid-1jf796-edge-pattern-dottedstroke-dasharray2mermaid-1jf796-markerfill52525bstroke52525bmermaid-1jf796-markercrossstroke52525bmermaid-1jf796-svgfont-familyinheritfont-size14pxmermaid-1jf796-pmargin0mermaid-1jf796-labelfont-familyinheritcolorfafafamermaid-1jf796-cluster-label-textfillf9fffemermaid-1jf796-cluster-label-spancolorf9fffemermaid-1jf796-cluster-label-span-pbackground-colortransparentmermaid-1jf796-label-textmermaid-1jf796-spanfillfafafacolorfafafamermaid-1jf796-node-rectmermaid-1jf796-node-circlemermaid-1jf796-node-ellipsemermaid-1jf796-node-polygonmermaid-1jf796-node-pathfill18181bstrokecccstroke-width1pxmermaid-1jf796-rough-node-label-textmermaid-1jf796-node-label-textmermaid-1jf796-image-shape-labelmermaid-1jf796-icon-shape-labeltext-anchormiddlemermaid-1jf796-node-katex-pathfill000stroke000stroke-width1pxmermaid-1jf796-rough-node-labelmermaid-1jf796-node-labelmermaid-1jf796-image-shape-labelmermaid-1jf796-icon-shape-labeltext-aligncentermermaid-1jf796-nodeclickablecursorpointermermaid-1jf796-root-anchor-pathfill52525bimportantstroke-width0stroke52525bmermaid-1jf796-arrowheadpathfilllightgreymermaid-1jf796-edgepath-pathstroke52525bstroke-width20pxmermaid-1jf796-flowchart-linkstroke52525bfillnonemermaid-1jf796-edgelabelbackground-color09090btext-aligncentermermaid-1jf796-edgelabel-pbackground-color09090bmermaid-1jf796-edgelabel-rectopacity05background-color09090bfill09090bmermaid-1jf796-labelbkgbackground-colorrgba9-9-11-05mermaid-1jf796-cluster-rectfill18181bstrokergba255-255-255-025stroke-width1pxmermaid-1jf796-cluster-textfillf9fffemermaid-1jf796-cluster-spancolorf9fffemermaid-1jf796-divmermaidtooltippositionabsolutetext-aligncentermax-width200pxpadding2pxfont-familyinheritfont-size12pxbackground09090bborder1px-solid-rgba255-255-255-025border-radius2pxpointer-eventsnonez-index100mermaid-1jf796-flowcharttitletexttext-anchormiddlefont-size18pxfillcccmermaid-1jf796-recttextfillnonestroke-width0mermaid-1jf796-icon-shapemermaid-1jf796-image-shapebackground-color09090btext-aligncentermermaid-1jf796-icon-shape-pmermaid-1jf796-image-shape-pbackground-color09090bpadding2pxmermaid-1jf796-icon-shape-rectmermaid-1jf796-image-shape-rectopacity05background-color09090bfill09090bmermaid-1jf796-label-icondisplayinline-blockheight1emoverflowvisiblevertical-align-0125emmermaid-1jf796-node-label-icon-pathfillcurrentcolorstrokerevertstroke-widthrevertmermaid-1jf796-root-mermaid-font-familytrebuchet-msverdanaarialsans-serif">mermaid-1jf796{font-family:inherit;font-size:14px;fill:#ccc;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#mermaid-1jf796 .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#mermaid-1jf796 .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#mermaid-1jf796 .error-icon{fill:#a44141;}#mermaid-1jf796 .error-text{fill:#ddd;stroke:#ddd;}#mermaid-1jf796 .edge-thickness-normal{stroke-width:1px;}#mermaid-1jf796 .edge-thickness-thick{stroke-width:3.5px;}#mermaid-1jf796 .edge-pattern-solid{stroke-dasharray:0;}#mermaid-1jf796 .edge-thickness-invisible{stroke-width:0;fill:none;}#mermaid-1jf796 .edge-pattern-dashed{stroke-dasharray:3;}#mermaid-1jf796 .edge-pattern-dotted{stroke-dasharray:2;}#mermaid-1jf796 .marker{fill:#52525b;stroke:#52525b;}#mermaid-1jf796 .marker.cross{stroke:#52525b;}#mermaid-1jf796 svg{font-family:inherit;font-size:14px;}#mermaid-1jf796 p{margin:0;}#mermaid-1jf796 .label{font-family:inherit;color:#fafafa;}#mermaid-1jf796 .cluster-label text{fill:#F9FFFE;}#mermaid-1jf796 .cluster-label span{color:#F9FFFE;}#mermaid-1jf796 .cluster-label span p{background-color:transparent;}#mermaid-1jf796 .label text,#mermaid-1jf796 span{fill:#fafafa;color:#fafafa;}#mermaid-1jf796 .node rect,#mermaid-1jf796 .node circle,#mermaid-1jf796 .node ellipse,#mermaid-1jf796 .node polygon,#mermaid-1jf796 .node path{fill:#18181b;stroke:#ccc;stroke-width:1px;}#mermaid-1jf796 .rough-node .label text,#mermaid-1jf796 .node .label text,#mermaid-1jf796 .image-shape .label,#mermaid-1jf796 .icon-shape .label{text-anchor:middle;}#mermaid-1jf796 .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#mermaid-1jf796 .rough-node .label,#mermaid-1jf796 .node .label,#mermaid-1jf796 .image-shape .label,#mermaid-1jf796 .icon-shape .label{text-align:center;}#mermaid-1jf796 .node.clickable{cursor:pointer;}#mermaid-1jf796 .root .anchor path{fill:#52525b!important;stroke-width:0;stroke:#52525b;}#mermaid-1jf796 .arrowheadPath{fill:lightgrey;}#mermaid-1jf796 .edgePath .path{stroke:#52525b;stroke-width:2.0px;}#mermaid-1jf796 .flowchart-link{stroke:#52525b;fill:none;}#mermaid-1jf796 .edgeLabel{background-color:#09090b;text-align:center;}#mermaid-1jf796 .edgeLabel p{background-color:#09090b;}#mermaid-1jf796 .edgeLabel rect{opacity:0.5;background-color:#09090b;fill:#09090b;}#mermaid-1jf796 .labelBkg{background-color:rgba(9, 9, 11, 0.5);}#mermaid-1jf796 .cluster rect{fill:#18181b;stroke:rgba(255, 255, 255, 0.25);stroke-width:1px;}#mermaid-1jf796 .cluster text{fill:#F9FFFE;}#mermaid-1jf796 .cluster span{color:#F9FFFE;}#mermaid-1jf796 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:inherit;font-size:12px;background:#09090b;border:1px solid rgba(255, 255, 255, 0.25);border-radius:2px;pointer-events:none;z-index:100;}#mermaid-1jf796 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#ccc;}#mermaid-1jf796 rect.text{fill:none;stroke-width:0;}#mermaid-1jf796 .icon-shape,#mermaid-1jf796 .image-shape{background-color:#09090b;text-align:center;}#mermaid-1jf796 .icon-shape p,#mermaid-1jf796 .image-shape p{background-color:#09090b;padding:2px;}#mermaid-1jf796 .icon-shape rect,#mermaid-1jf796 .image-shape rect{opacity:0.5;background-color:#09090b;fill:#09090b;}#mermaid-1jf796 .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#mermaid-1jf796 .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#mermaid-1jf796 :root{--mermaid-font-family:"trebuchet ms",verdana,arial,sans-serif;}<a class="headerlink" href="#mermaid-1jf796font-familyinheritfont-size14pxfillccckeyframes-edge-animation-framefromstroke-dashoffset0keyframes-dashtostroke-dashoffset0mermaid-1jf796-edge-animation-slowstroke-dasharray95importantstroke-dashoffset900animationdash-50s-linear-infinitestroke-linecaproundmermaid-1jf796-edge-animation-faststroke-dasharray95importantstroke-dashoffset900animationdash-20s-linear-infinitestroke-linecaproundmermaid-1jf796-error-iconfilla44141mermaid-1jf796-error-textfilldddstrokedddmermaid-1jf796-edge-thickness-normalstroke-width1pxmermaid-1jf796-edge-thickness-thickstroke-width35pxmermaid-1jf796-edge-pattern-solidstroke-dasharray0mermaid-1jf796-edge-thickness-invisiblestroke-width0fillnonemermaid-1jf796-edge-pattern-dashedstroke-dasharray3mermaid-1jf796-edge-pattern-dottedstroke-dasharray2mermaid-1jf796-markerfill52525bstroke52525bmermaid-1jf796-markercrossstroke52525bmermaid-1jf796-svgfont-familyinheritfont-size14pxmermaid-1jf796-pmargin0mermaid-1jf796-labelfont-familyinheritcolorfafafamermaid-1jf796-cluster-label-textfillf9fffemermaid-1jf796-cluster-label-spancolorf9fffemermaid-1jf796-cluster-label-span-pbackground-colortransparentmermaid-1jf796-label-textmermaid-1jf796-spanfillfafafacolorfafafamermaid-1jf796-node-rectmermaid-1jf796-node-circlemermaid-1jf796-node-ellipsemermaid-1jf796-node-polygonmermaid-1jf796-node-pathfill18181bstrokecccstroke-width1pxmermaid-1jf796-rough-node-label-textmermaid-1jf796-node-label-textmermaid-1jf796-image-shape-labelmermaid-1jf796-icon-shape-labeltext-anchormiddlemermaid-1jf796-node-katex-pathfill000stroke000stroke-width1pxmermaid-1jf796-rough-node-labelmermaid-1jf796-node-labelmermaid-1jf796-image-shape-labelmermaid-1jf796-icon-shape-labeltext-aligncentermermaid-1jf796-nodeclickablecursorpointermermaid-1jf796-root-anchor-pathfill52525bimportantstroke-width0stroke52525bmermaid-1jf796-arrowheadpathfilllightgreymermaid-1jf796-edgepath-pathstroke52525bstroke-width20pxmermaid-1jf796-flowchart-linkstroke52525bfillnonemermaid-1jf796-edgelabelbackground-color09090btext-aligncentermermaid-1jf796-edgelabel-pbackground-color09090bmermaid-1jf796-edgelabel-rectopacity05background-color09090bfill09090bmermaid-1jf796-labelbkgbackground-colorrgba9-9-11-05mermaid-1jf796-cluster-rectfill18181bstrokergba255-255-255-025stroke-width1pxmermaid-1jf796-cluster-textfillf9fffemermaid-1jf796-cluster-spancolorf9fffemermaid-1jf796-divmermaidtooltippositionabsolutetext-aligncentermax-width200pxpadding2pxfont-familyinheritfont-size12pxbackground09090bborder1px-solid-rgba255-255-255-025border-radius2pxpointer-eventsnonez-index100mermaid-1jf796-flowcharttitletexttext-anchormiddlefont-size18pxfillcccmermaid-1jf796-recttextfillnonestroke-width0mermaid-1jf796-icon-shapemermaid-1jf796-image-shapebackground-color09090btext-aligncentermermaid-1jf796-icon-shape-pmermaid-1jf796-image-shape-pbackground-color09090bpadding2pxmermaid-1jf796-icon-shape-rectmermaid-1jf796-image-shape-rectopacity05background-color09090bfill09090bmermaid-1jf796-label-icondisplayinline-blockheight1emoverflowvisiblevertical-align-0125emmermaid-1jf796-node-label-icon-pathfillcurrentcolorstrokerevertstroke-widthrevertmermaid-1jf796-root-mermaid-font-familytrebuchet-msverdanaarialsans-serif" title="Permanent link">&para;</a></h1>
+<p>design.md</p>
+<p>아키텍처</p>
+<p>데이터 흐름</p>
+<p>인터페이스</p>
+<p>데이터 모델</p>
+<p>오류 처리</p>
+<p>단위 테스트 전략</p>
+<p>...</p>
+<h2 id="implementation-plan">구현 계획(Implementation plan)<a class="headerlink" href="#implementation-plan" title="Permanent link">&para;</a></h2>
+<p><code>tasks.md</code> 파일은 개별적이고 추적 가능한 작업 및 하위 작업이 포함된 상세한 구현 계획을 제공하는 곳입니다. 각 작업은 명확한 설명, 예상 결과 및 필요한 리소스 또는 종속성과 함께 명확하게 정의됩니다. Kiro의 사양은 구현 계획에 대한 구조화된 접근 방식을 제공하여 복잡한 시스템을 더 쉽게 이해하고 협업할 수 있도록 합니다.</p>
+<p>Kiro는 실시간 상태 업데이트를 표시하는 <code>tasks.md</code> 파일에 대한 작업 실행 인터페이스를 제공합니다. 작업이 진행 중이거나 완료된 것으로 업데이트되어 구현 진행 상황을 효율적으로 추적하고 개발 상태를 최신 상태로 유지할 수 있습니다.</p>
+<p><img alt="Design documentation in Kiro specs" src="../assets/images/fa3e3630.gif" /></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  맨위로
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.indexes", "navigation.instant", "navigation.tracking", "navigation.top", "toc.follow", "search.suggest", "search.highlight", "content.code.copy", "content.code.annotate"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\ud074\ub9bd\ubcf4\ub4dc\uc5d0 \ubcf5\uc0ac\ub428", "clipboard.copy": "\ud074\ub9bd\ubcf4\ub4dc\ub85c \ubcf5\uc0ac", "search.result.more.one": "\uc774 \ubb38\uc11c\uc5d0\uc11c 1\uac1c\uc758 \uac80\uc0c9 \uacb0\uacfc \ub354 \ubcf4\uae30", "search.result.more.other": "\uc774 \ubb38\uc11c\uc5d0\uc11c #\uac1c\uc758 \uac80\uc0c9 \uacb0\uacfc \ub354 \ubcf4\uae30", "search.result.none": "\uac80\uc0c9\uc5b4\uc640 \uc77c\uce58\ud558\ub294 \ubb38\uc11c\uac00 \uc5c6\uc2b5\ub2c8\ub2e4", "search.result.one": "1\uac1c\uc758 \uc77c\uce58\ud558\ub294 \ubb38\uc11c", "search.result.other": "#\uac1c\uc758 \uc77c\uce58\ud558\ub294 \ubb38\uc11c", "search.result.placeholder": "\uac80\uc0c9\uc5b4\ub97c \uc785\ub825\ud558\uc138\uc694", "search.result.term.missing": "\ud3ec\ud568\ub418\uc9c0 \uc54a\uc740 \uac80\uc0c9\uc5b4", "select.version": "\ubc84\uc804 \uc120\ud0dd"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>
